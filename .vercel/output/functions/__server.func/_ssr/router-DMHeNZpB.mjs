@@ -2,10 +2,10 @@ import { o as __toESM } from "../_runtime.mjs";
 import { n as require_jsx_runtime, r as require_react, t as QueryClientProvider } from "../_libs/react+tanstack__react-query.mjs";
 import { a as createRouter, c as createFileRoute, f as useRouter, l as createRootRouteWithContext, n as Scripts, o as Outlet, r as HeadContent, s as lazyRouteComponent, u as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { t as QueryClient } from "../_libs/tanstack__query-core.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-dijixGWl.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-DMHeNZpB.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
-var styles_default = "/assets/styles-C9bQjxAr.css";
+var styles_default = "/assets/styles-CGFsG9p0.css";
 function reportLovableError(error, context = {}) {
 	if (typeof window === "undefined") return;
 	window.__lovableEvents?.captureException?.(error, {
@@ -206,7 +206,7 @@ var Route$4 = createFileRoute("/perfil")({
 	head: () => ({ meta: [{ title: "Meu Perfil — Cérebro do CRM" }] }),
 	component: lazyRouteComponent($$splitComponentImporter$4, "component")
 });
-var $$splitComponentImporter$3 = () => import("./diagnostico-D18UJtz7.mjs");
+var $$splitComponentImporter$3 = () => import("./diagnostico-C9Ms5KKQ.mjs");
 var Route$3 = createFileRoute("/diagnostico")({
 	head: () => ({ meta: [{ title: "Diagnóstico Completo — Cérebro do CRM" }, {
 		name: "description",
@@ -219,7 +219,7 @@ var Route$2 = createFileRoute("/configuracoes")({
 	head: () => ({ meta: [{ title: "Configurações — Cérebro do CRM" }] }),
 	component: lazyRouteComponent($$splitComponentImporter$2, "component")
 });
-var $$splitComponentImporter$1 = () => import("./routes-D5s4_5XI.mjs");
+var $$splitComponentImporter$1 = () => import("./routes-DdT8Ubbi.mjs");
 var Route$1 = createFileRoute("/")({
 	head: () => ({ meta: [
 		{ title: "Cérebro do CRM — Visão por Ilhas" },
@@ -238,7 +238,7 @@ var Route$1 = createFileRoute("/")({
 	] }),
 	component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-var $$splitComponentImporter = () => import("./ilha._id-Nvbu465J.mjs");
+var $$splitComponentImporter = () => import("./ilha._id-C6Ogd_IT.mjs");
 var Route = createFileRoute("/ilha/$id")({
 	head: () => ({ meta: [{ title: "Detalhamento da Ilha — Cérebro do CRM" }] }),
 	component: lazyRouteComponent($$splitComponentImporter, "component")

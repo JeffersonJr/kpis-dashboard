@@ -395,6 +395,16 @@ var ChevronRight = createLucideIcon("chevron-right", [["path", {
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var ChevronUp = createLucideIcon("chevron-up", [["path", {
+	d: "m18 15-6-6-6 6",
+	key: "153udz"
+}]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var CircleAlert = createLucideIcon("circle-alert", [
 	["circle", {
 		cx: "12",
@@ -571,6 +581,26 @@ var Globe = createLucideIcon("globe", [
 	["path", {
 		d: "M2 12h20",
 		key: "9i4pu4"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var Lightbulb = createLucideIcon("lightbulb", [
+	["path", {
+		d: "M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5",
+		key: "1gvzjb"
+	}],
+	["path", {
+		d: "M9 18h6",
+		key: "x1upvd"
+	}],
+	["path", {
+		d: "M10 22h4",
+		key: "ceow96"
 	}]
 ]);
 /**
@@ -857,6 +887,26 @@ var Share2 = createLucideIcon("share-2", [
 		y1: "6.51",
 		y2: "10.49",
 		key: "1n3mei"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var ShieldAlert = createLucideIcon("shield-alert", [
+	["path", {
+		d: "M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z",
+		key: "oel41y"
+	}],
+	["path", {
+		d: "M12 8v4",
+		key: "1got3b"
+	}],
+	["path", {
+		d: "M12 16h.01",
+		key: "1drbdi"
 	}]
 ]);
 /**
@@ -1240,4 +1290,4 @@ var X = createLucideIcon("x", [["path", {
 	key: "d8bk6v"
 }]]);
 //#endregion
-export { ArrowLeft as $, Mail as A, ChevronRight as B, Phone as C, Mic as D, Moon as E, CircleX as F, Calendar as G, Check as H, CircleQuestionMark as I, Bot as J, Building2 as K, CircleCheck as L, FilePenLine as M, Database as N, MicOff as O, Clock as P, ArrowRight as Q, CircleCheckBig as R, RotateCcw as S, Palette as T, ChartLine as U, ChevronDown as V, Camera as W, Award as X, Bell as Y, ArrowUpRight as Z, Share2 as _, Users as a, Search as b, TrendingUp as c, Sun as d, ArrowDownRight as et, Star as f, Shield as g, SlidersHorizontal as h, Volume2 as i, Globe as j, Megaphone as k, Trash2 as l, SlidersVertical as m, Wallet as n, User as o, Sparkles as p, Brain as q, VolumeX as r, TriangleAlert as s, X as t, Activity as tt, Target as u, Settings as v, PenLine as w, Route as x, Send as y, CircleAlert as z };
+export { Award as $, Megaphone as A, CircleCheckBig as B, RotateCcw as C, Moon as D, Palette as E, Database as F, Check as G, ChevronUp as H, Clock as I, Calendar as J, ChartLine as K, CircleX as L, Lightbulb as M, Globe as N, Mic as O, FilePenLine as P, Bell as Q, CircleQuestionMark as R, Route as S, PenLine as T, ChevronRight as U, CircleAlert as V, ChevronDown as W, Brain as X, Building2 as Y, Bot as Z, ShieldAlert as _, Users as a, Send as b, TrendingUp as c, Sun as d, ArrowUpRight as et, Star as f, Shield as g, SlidersHorizontal as h, Volume2 as i, Activity as it, Mail as j, MicOff as k, Trash2 as l, SlidersVertical as m, Wallet as n, ArrowLeft as nt, User as o, Sparkles as p, Camera as q, VolumeX as r, ArrowDownRight as rt, TriangleAlert as s, X as t, ArrowRight as tt, Target as u, Share2 as v, Phone as w, Search as x, Settings as y, CircleCheck as z };

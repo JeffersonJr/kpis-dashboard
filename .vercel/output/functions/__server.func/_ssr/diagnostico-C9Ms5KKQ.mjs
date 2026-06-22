@@ -1,10 +1,10 @@
 import { n as require_jsx_runtime } from "../_libs/react+tanstack__react-query.mjs";
 import { u as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { t as motion } from "../_libs/framer-motion.mjs";
-import { $ as ArrowLeft, F as CircleX, R as CircleCheckBig, c as TrendingUp, q as Brain, tt as Activity, z as CircleAlert } from "../_libs/lucide-react.mjs";
-import { n as islands } from "./islands-DYLf90G_.mjs";
+import { B as CircleCheckBig, L as CircleX, V as CircleAlert, X as Brain, c as TrendingUp, it as Activity, nt as ArrowLeft } from "../_libs/lucide-react.mjs";
+import { n as islands } from "./islands-DY4h3H0t.mjs";
 import { a as Area, c as Cell, i as XAxis, l as ResponsiveContainer, n as BarChart, o as CartesianGrid, r as YAxis, s as Bar, t as AreaChart, u as Tooltip } from "../_libs/recharts+[...].mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/diagnostico-D18UJtz7.js
+//#region node_modules/.nitro/vite/services/ssr/assets/diagnostico-C9Ms5KKQ.js
 var import_jsx_runtime = require_jsx_runtime();
 var healthHistoryData = [
 	{

@@ -1,4 +1,4 @@
-import React from "react";
+import { motion } from "framer-motion";
 
 interface IslandIconProps {
   id: string;
@@ -6,295 +6,343 @@ interface IslandIconProps {
   isHovered?: boolean;
 }
 
+/** Reusable SVG defs for gradient + drop-shadow */
+function Defs({
+  id,
+  from,
+  to,
+  mid,
+  glowColor,
+}: {
+  id: string;
+  from: string;
+  to: string;
+  mid?: string;
+  glowColor: string;
+}) {
+  return (
+    <defs>
+      <linearGradient id={`grad-${id}`} x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stopColor={from} />
+        {mid && <stop offset="50%" stopColor={mid} />}
+        <stop offset="100%" stopColor={to} />
+      </linearGradient>
+      <filter id={`glow-${id}`} x="-25%" y="-25%" width="150%" height="150%">
+        <feDropShadow dx="0" dy="1.5" stdDeviation="2.5" floodColor={glowColor} floodOpacity="0.5" />
+      </filter>
+    </defs>
+  );
+}
+
 export function IslandIcon({ id, className = "h-6 w-6", isHovered = false }: IslandIconProps) {
-  // Animates the icon slightly when hovered
-  const hoverClass = isHovered ? "scale-110 rotate-3 transition-transform duration-300" : "transition-transform duration-300";
+  const floatAnim = {
+    animate: isHovered ? { y: [0, -2.5, 0] } : {},
+    transition: { duration: 1.2, repeat: Infinity, ease: "easeInOut" as const },
+  };
 
   switch (id) {
     case "captacao":
-      // Real estate acquisition: Warm gold building with key/sun rays
       return (
-        <div className={`relative flex items-center justify-center ${hoverClass}`}>
-          <svg viewBox="0 0 24 24" className={className} fill="none" strokeWidth="2">
-            <defs>
-              <linearGradient id="captacao-grad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#fbbf24" /> {/* Amber 400 */}
-                <stop offset="50%" stopColor="#f59e0b" /> {/* Amber 500 */}
-                <stop offset="100%" stopColor="#ea580c" /> {/* Orange 600 */}
-              </linearGradient>
-              <filter id="glow-captacao" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="2" stdDeviation="2" floodColor="#f59e0b" floodOpacity="0.4" />
-              </filter>
-            </defs>
-            <path
-              d="M3 21h18M3 10h18M5 10V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v5M10 21V14a2 2 0 0 1 4 0v7"
-              stroke="url(#captacao-grad)"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              filter="url(#glow-captacao)"
-            />
-            <rect x="8" y="7" width="2" height="2" rx="0.5" fill="#f59e0b" />
-            <rect x="14" y="7" width="2" height="2" rx="0.5" fill="#ea580c" />
-            <circle cx="12" cy="17" r="1.5" fill="#ea580c" />
-          </svg>
-        </div>
+        <motion.svg
+          viewBox="0 0 24 24"
+          className={className}
+          fill="none"
+          strokeWidth="1.8"
+          {...floatAnim}
+        >
+          <Defs id="captacao" from="#fbbf24" mid="#f59e0b" to="#ea580c" glowColor="#f59e0b" />
+          {/* House */}
+          <path
+            d="M3 11.5L12 4l9 7.5V21H3V11.5z"
+            fill="url(#grad-captacao)"
+            fillOpacity="0.12"
+            stroke="url(#grad-captacao)"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            filter="url(#glow-captacao)"
+          />
+          <path
+            d="M9 21V15h6v6"
+            stroke="url(#grad-captacao)"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M12 4L3 11.5M12 4l9 7.5"
+            stroke="url(#grad-captacao)"
+            strokeLinecap="round"
+          />
+          {/* Key sparkle */}
+          <circle cx="12" cy="13" r="1.2" fill="#f59e0b" />
+          <motion.circle
+            cx="19"
+            cy="4"
+            r="1.5"
+            fill="#fbbf24"
+            animate={isHovered ? { scale: [1, 1.5, 1], opacity: [1, 0.5, 1] } : {}}
+            transition={{ duration: 1, repeat: Infinity }}
+          />
+        </motion.svg>
       );
 
     case "redes":
-      // Social Media: Instagram, LinkedIn, and Facebook logos side-by-side or layered
       return (
-        <div className={`flex items-center gap-1 p-0.5 ${hoverClass}`}>
-          {/* Instagram Mini-Logo */}
-          <svg viewBox="0 0 24 24" className="h-5 w-5 rounded-md shadow-[0_2px_8px_rgba(236,72,153,0.3)] transition-transform duration-300 hover:scale-115" fill="none">
+        <motion.div className={`flex items-center gap-0.5 ${className}`} {...floatAnim}>
+          {/* Instagram */}
+          <svg viewBox="0 0 24 24" className="h-5 w-5 flex-shrink-0" fill="none">
             <defs>
               <linearGradient id="ig-grad" x1="0" y1="1" x2="1" y2="0">
                 <stop offset="0%" stopColor="#f09433" />
-                <stop offset="25%" stopColor="#e6683c" />
-                <stop offset="50%" stopColor="#dc2743" />
-                <stop offset="75%" stopColor="#cc2366" />
+                <stop offset="35%" stopColor="#dc2743" />
+                <stop offset="70%" stopColor="#cc2366" />
                 <stop offset="100%" stopColor="#bc1888" />
               </linearGradient>
             </defs>
-            <rect width="24" height="24" rx="6" fill="url(#ig-grad)" />
-            <rect x="5" y="5" width="14" height="14" rx="4" stroke="white" strokeWidth="1.5" />
+            <rect width="24" height="24" rx="7" fill="url(#ig-grad)" />
+            <rect x="5.5" y="5.5" width="13" height="13" rx="4" stroke="white" strokeWidth="1.5" />
             <circle cx="12" cy="12" r="3" stroke="white" strokeWidth="1.5" />
-            <circle cx="16.5" cy="7.5" r="0.75" fill="white" />
+            <circle cx="16.8" cy="7.2" r="0.9" fill="white" />
           </svg>
-
-          {/* LinkedIn Mini-Logo */}
-          <svg viewBox="0 0 24 24" className="h-5 w-5 rounded-md shadow-[0_2px_8px_rgba(0,119,181,0.3)] transition-transform duration-300 hover:scale-115" fill="currentColor">
-            <rect width="24" height="24" rx="6" fill="#0077B5" />
+          {/* LinkedIn */}
+          <svg viewBox="0 0 24 24" className="h-5 w-5 flex-shrink-0" fill="currentColor">
+            <rect width="24" height="24" rx="7" fill="#0A66C2" />
             <path
-              d="M19 19h-3v-5.604c0-3.368-4-3.113-4 0V19h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476V19zM6.5 6.5C5.534 6.5 4.75 5.716 4.75 4.75S5.534 3 6.5 3s1.75.784 1.75 1.75S7.466 6.5 6.5 6.5zM8 19H5V8h3v11z"
+              d="M8 19H5.5V10H8v9zM6.75 8.75a1.5 1.5 0 110-3 1.5 1.5 0 010 3zM19 19h-2.5v-4.4c0-1.05-.02-2.4-1.46-2.4-1.46 0-1.68 1.14-1.68 2.32V19h-2.5V10h2.4v1.23h.04c.33-.63 1.15-1.3 2.37-1.3 2.53 0 3 1.67 3 3.83V19z"
               fill="white"
             />
           </svg>
-
-          {/* Facebook Mini-Logo */}
-          <svg viewBox="0 0 24 24" className="h-5 w-5 rounded-md shadow-[0_2px_8px_rgba(24,119,242,0.3)] transition-transform duration-300 hover:scale-115" fill="currentColor">
-            <rect width="24" height="24" rx="6" fill="#1877F2" />
+          {/* Facebook */}
+          <svg viewBox="0 0 24 24" className="h-5 w-5 flex-shrink-0" fill="currentColor">
+            <rect width="24" height="24" rx="7" fill="#1877F2" />
             <path
-              d="M14 14.5h3l-.5-3.5h-2.5V8.8c0-.9.2-1.3 1.2-1.3h1.3V4.3c-.6-.1-1.8-.3-2.9-.3-3 0-4.6 1.7-4.6 4.7v2.3H7v3.5h2.5V20h4.5v-5.5z"
+              d="M14.2 13H16l.5-3h-2.3V8.5c0-.9.2-1.5 1.4-1.5H16.5V4.1C16.1 4 15 3.9 13.8 3.9c-2.4 0-4 1.5-4 4.3V10H7.5v3H9.8v8h3V13h2.4V13z"
               fill="white"
             />
           </svg>
-        </div>
+        </motion.div>
       );
 
     case "anuncios":
-      // Ads: Purple/coral Megaphone with dynamic soundwave lines
       return (
-        <div className={`relative flex items-center justify-center ${hoverClass}`}>
-          <svg viewBox="0 0 24 24" className={className} fill="none" strokeWidth="2">
-            <defs>
-              <linearGradient id="anuncios-grad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#a855f7" /> {/* Purple 500 */}
-                <stop offset="50%" stopColor="#ec4899" /> {/* Pink 500 */}
-                <stop offset="100%" stopColor="#f43f5e" /> {/* Rose 500 */}
-              </linearGradient>
-              <filter id="glow-anuncios" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="2" stdDeviation="2" floodColor="#ec4899" floodOpacity="0.4" />
-              </filter>
-            </defs>
-            <path
-              d="M3 18v-6a9 9 0 0 1 18 0v6M21 19a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3M3 19a2 2 0 0 0 2 2h1a2 2 0 0 0 2-2v-3a2 2 0 0 0-2-2H3"
-              stroke="url(#anuncios-grad)"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              filter="url(#glow-anuncios)"
-            />
-            {/* Pulsing sound lines */}
-            <path d="M12 6a3 3 0 0 1 3 3" stroke="#ec4899" strokeWidth="1.5" strokeLinecap="round" className={isHovered ? "animate-ping" : ""} />
-            <path d="M12 3a6 6 0 0 1 6 6" stroke="#a855f7" strokeWidth="1.5" strokeLinecap="round" className={isHovered ? "animate-pulse" : ""} />
-          </svg>
-        </div>
+        <motion.svg viewBox="0 0 24 24" className={className} fill="none" strokeWidth="1.8" {...floatAnim}>
+          <Defs id="anuncios" from="#a855f7" mid="#ec4899" to="#f43f5e" glowColor="#ec4899" />
+          {/* Megaphone body */}
+          <path
+            d="M3 11v2a1 1 0 001 1h3l5 4V6L7 10H4a1 1 0 00-1 1z"
+            fill="url(#grad-anuncios)"
+            fillOpacity="0.15"
+            stroke="url(#grad-anuncios)"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            filter="url(#glow-anuncios)"
+          />
+          {/* Sound waves */}
+          <motion.path
+            d="M16 8.5a4.5 4.5 0 010 7"
+            stroke="url(#grad-anuncios)"
+            strokeLinecap="round"
+            strokeWidth="1.6"
+            animate={isHovered ? { opacity: [1, 0.3, 1] } : { opacity: 1 }}
+            transition={{ duration: 0.8, repeat: Infinity }}
+          />
+          <motion.path
+            d="M19 6a8 8 0 010 12"
+            stroke="#a855f7"
+            strokeLinecap="round"
+            strokeWidth="1.4"
+            animate={isHovered ? { opacity: [0.6, 0.1, 0.6] } : { opacity: 0.6 }}
+            transition={{ duration: 0.8, repeat: Infinity, delay: 0.2 }}
+          />
+        </motion.svg>
       );
 
     case "pessoas":
-      // People: Vibrant teal/emerald avatars
       return (
-        <div className={`relative flex items-center justify-center ${hoverClass}`}>
-          <svg viewBox="0 0 24 24" className={className} fill="none" strokeWidth="2">
-            <defs>
-              <linearGradient id="pessoas-grad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#0ea5e9" /> {/* Sky 500 */}
-                <stop offset="50%" stopColor="#0d9488" /> {/* Teal 600 */}
-                <stop offset="100%" stopColor="#10b981" /> {/* Emerald 500 */}
-              </linearGradient>
-              <filter id="glow-pessoas" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="2" stdDeviation="2" floodColor="#0d9488" floodOpacity="0.4" />
-              </filter>
-            </defs>
-            <path
-              d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"
-              stroke="url(#pessoas-grad)"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              filter="url(#glow-pessoas)"
-            />
-            <path
-              d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"
-              stroke="#10b981"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </div>
+        <motion.svg viewBox="0 0 24 24" className={className} fill="none" strokeWidth="1.8" {...floatAnim}>
+          <Defs id="pessoas" from="#0ea5e9" mid="#0d9488" to="#10b981" glowColor="#0d9488" />
+          {/* Main person */}
+          <circle
+            cx="9"
+            cy="7"
+            r="4"
+            fill="url(#grad-pessoas)"
+            fillOpacity="0.15"
+            stroke="url(#grad-pessoas)"
+            filter="url(#glow-pessoas)"
+          />
+          <path
+            d="M1 22v-2a7 7 0 017-7h4a7 7 0 017 7v2"
+            stroke="url(#grad-pessoas)"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          {/* Secondary person — fades in on hover */}
+          <motion.g
+            animate={isHovered ? { opacity: 1, x: 0 } : { opacity: 0.5, x: 1 }}
+            transition={{ duration: 0.3 }}
+          >
+            <circle cx="18.5" cy="7" r="2.5" stroke="#10b981" strokeWidth="1.5" fill="#10b981" fillOpacity="0.1" />
+            <path d="M23 22v-1.5a4.5 4.5 0 00-3-4.24" stroke="#10b981" strokeWidth="1.5" strokeLinecap="round" />
+          </motion.g>
+        </motion.svg>
       );
 
     case "jornada":
-      // Customer Journey: Map route with markers, flowing blue gradient
       return (
-        <div className={`relative flex items-center justify-center ${hoverClass}`}>
-          <svg viewBox="0 0 24 24" className={className} fill="none" strokeWidth="2">
-            <defs>
-              <linearGradient id="jornada-grad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#22d3ee" /> {/* Cyan 400 */}
-                <stop offset="50%" stopColor="#06b6d4" /> {/* Cyan 500 */}
-                <stop offset="100%" stopColor="#2563eb" /> {/* Blue 600 */}
-              </linearGradient>
-              <filter id="glow-jornada" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="2" stdDeviation="2" floodColor="#06b6d4" floodOpacity="0.4" />
-              </filter>
-            </defs>
-            <path
-              d="M9 18l6-6-6-6"
-              stroke="url(#jornada-grad)"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              filter="url(#glow-jornada)"
-            />
-            <circle cx="9" cy="6" r="3" stroke="#22d3ee" fill="#22d3ee" fillOpacity="0.1" />
-            <circle cx="15" cy="12" r="3" stroke="#2563eb" fill="#2563eb" fillOpacity="0.1" />
-            <circle cx="9" cy="18" r="3" stroke="url(#jornada-grad)" fill="#06b6d4" fillOpacity="0.1" />
-          </svg>
-        </div>
+        <motion.svg viewBox="0 0 24 24" className={className} fill="none" strokeWidth="1.8" {...floatAnim}>
+          <Defs id="jornada" from="#22d3ee" mid="#06b6d4" to="#2563eb" glowColor="#06b6d4" />
+          {/* Path line */}
+          <motion.path
+            d="M5 17C5 17 7 14 12 14s7 3 7 3"
+            stroke="url(#grad-jornada)"
+            strokeLinecap="round"
+            strokeDasharray="12"
+            strokeDashoffset={isHovered ? "0" : "12"}
+            style={{ transition: "stroke-dashoffset 0.6s ease" }}
+          />
+          {/* Stage circles */}
+          <circle cx="5" cy="8" r="3.5" fill="#22d3ee" fillOpacity="0.2" stroke="#22d3ee" strokeWidth="1.6" filter="url(#glow-jornada)" />
+          <circle cx="12" cy="5" r="3.5" fill="#06b6d4" fillOpacity="0.2" stroke="#06b6d4" strokeWidth="1.6" filter="url(#glow-jornada)" />
+          <circle cx="19" cy="8" r="3.5" fill="#2563eb" fillOpacity="0.2" stroke="#2563eb" strokeWidth="1.6" filter="url(#glow-jornada)" />
+          {/* Dots */}
+          <circle cx="5" cy="8" r="1.5" fill="#22d3ee" />
+          <circle cx="12" cy="5" r="1.5" fill="#06b6d4" />
+          <motion.circle
+            cx="19"
+            cy="8"
+            r="1.5"
+            fill="#2563eb"
+            animate={isHovered ? { scale: [1, 1.6, 1] } : {}}
+            transition={{ duration: 0.8, repeat: Infinity }}
+          />
+        </motion.svg>
       );
 
     case "financeiro":
-      // Financial: Gold/emerald wallet with shiny stars or coin stack
       return (
-        <div className={`relative flex items-center justify-center ${hoverClass}`}>
-          <svg viewBox="0 0 24 24" className={className} fill="none" strokeWidth="2">
-            <defs>
-              <linearGradient id="financeiro-grad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#34d399" /> {/* Emerald 400 */}
-                <stop offset="50%" stopColor="#059669" /> {/* Emerald 600 */}
-                <stop offset="100%" stopColor="#16a34a" /> {/* Green 600 */}
-              </linearGradient>
-              <filter id="glow-financeiro" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="2" stdDeviation="2" floodColor="#059669" floodOpacity="0.4" />
-              </filter>
-            </defs>
-            <path
-              d="M20 12V8H6a2 2 0 0 1-2-2c0-1.1.9-2 2-2h14v4"
-              stroke="url(#financeiro-grad)"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              filter="url(#glow-financeiro)"
-            />
-            <path
-              d="M4 6v12a2 2 0 0 0 2 2h14v-4M18 12a2 2 0 0 0-2 2v2a2 2 0 0 0 2 2h4v-6h-4z"
-              stroke="#059669"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <circle cx="18" cy="15" r="1.5" fill="#f59e0b" />
-          </svg>
-        </div>
+        <motion.svg viewBox="0 0 24 24" className={className} fill="none" strokeWidth="1.8" {...floatAnim}>
+          <Defs id="financeiro" from="#34d399" mid="#059669" to="#16a34a" glowColor="#059669" />
+          {/* Wallet */}
+          <rect
+            x="2"
+            y="5"
+            width="20"
+            height="14"
+            rx="3"
+            fill="url(#grad-financeiro)"
+            fillOpacity="0.12"
+            stroke="url(#grad-financeiro)"
+            filter="url(#glow-financeiro)"
+          />
+          <path d="M2 9h20" stroke="url(#grad-financeiro)" strokeWidth="1.5" />
+          {/* Coin pocket */}
+          <rect x="14" y="12" width="6" height="4" rx="2" fill="url(#grad-financeiro)" fillOpacity="0.25" stroke="url(#grad-financeiro)" strokeWidth="1.3" />
+          {/* Coin */}
+          <motion.circle
+            cx="17"
+            cy="14"
+            r="1.2"
+            fill="#f59e0b"
+            animate={isHovered ? { scale: [1, 1.4, 1], opacity: [1, 0.7, 1] } : {}}
+            transition={{ duration: 0.7, repeat: Infinity }}
+          />
+        </motion.svg>
       );
 
     case "mercado":
-      // Market Intelligence: Indigo chart going up
       return (
-        <div className={`relative flex items-center justify-center ${hoverClass}`}>
-          <svg viewBox="0 0 24 24" className={className} fill="none" strokeWidth="2">
-            <defs>
-              <linearGradient id="mercado-grad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#818cf8" /> {/* Indigo 400 */}
-                <stop offset="50%" stopColor="#4f46e5" /> {/* Indigo 600 */}
-                <stop offset="100%" stopColor="#3b82f6" /> {/* Blue 500 */}
-              </linearGradient>
-              <filter id="glow-mercado" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="2" stdDeviation="2" floodColor="#4f46e5" floodOpacity="0.4" />
-              </filter>
-            </defs>
-            <path
-              d="M18 20V10M12 20V4M6 20v-6"
-              stroke="url(#mercado-grad)"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              filter="url(#glow-mercado)"
-            />
-            <path
-              d="M3 3v18h18"
-              stroke="#3b82f6"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-            <polyline points="4 15 9 10 14 13 20 6" stroke="#ef4444" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={isHovered ? "translate-y-[-1px] transition-transform duration-300" : ""} />
-          </svg>
-        </div>
+        <motion.svg viewBox="0 0 24 24" className={className} fill="none" strokeWidth="1.8" {...floatAnim}>
+          <Defs id="mercado" from="#818cf8" mid="#4f46e5" to="#3b82f6" glowColor="#4f46e5" />
+          {/* Axes */}
+          <path d="M3 3v18h18" stroke="#3b82f6" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.6" />
+          {/* Bars */}
+          <rect x="6" y="14" width="3" height="7" rx="1" fill="url(#grad-mercado)" fillOpacity="0.3" stroke="url(#grad-mercado)" strokeWidth="1.3" />
+          <rect x="11" y="9" width="3" height="12" rx="1" fill="url(#grad-mercado)" fillOpacity="0.5" stroke="url(#grad-mercado)" strokeWidth="1.3" />
+          <motion.rect
+            x="16"
+            y="4"
+            width="3"
+            height="17"
+            rx="1"
+            fill="url(#grad-mercado)"
+            fillOpacity="0.7"
+            stroke="url(#grad-mercado)"
+            strokeWidth="1.3"
+            filter="url(#glow-mercado)"
+            animate={isHovered ? { y: [4, 2, 4] } : {}}
+            transition={{ duration: 0.8, repeat: Infinity }}
+          />
+          {/* Trend arrow */}
+          <motion.path
+            d="M6 16L11 11l5 4 4-6"
+            stroke="#f43f5e"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            animate={isHovered ? { strokeDashoffset: [20, 0] } : {}}
+            style={{ strokeDasharray: 20 }}
+            transition={{ duration: 0.6 }}
+          />
+        </motion.svg>
       );
 
     case "qualidade":
-      // Quality: Shiny gold/yellow star with small spark dots
       return (
-        <div className={`relative flex items-center justify-center ${hoverClass}`}>
-          <svg viewBox="0 0 24 24" className={className} fill="none" strokeWidth="2">
-            <defs>
-              <linearGradient id="qualidade-grad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#fbbf24" /> {/* Yellow 400 */}
-                <stop offset="50%" stopColor="#f59e0b" /> {/* Yellow 500 */}
-                <stop offset="100%" stopColor="#d97706" /> {/* Amber 600 */}
-              </linearGradient>
-              <filter id="glow-qualidade" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="2" stdDeviation="3" floodColor="#fbbf24" floodOpacity="0.5" />
-              </filter>
-            </defs>
-            <polygon
-              points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
-              stroke="url(#qualidade-grad)"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              fill={isHovered ? "url(#qualidade-grad)" : "rgba(251, 191, 36, 0.15)"}
-              filter="url(#glow-qualidade)"
-            />
-          </svg>
-        </div>
+        <motion.svg viewBox="0 0 24 24" className={className} fill="none" strokeWidth="1.8" {...floatAnim}>
+          <Defs id="qualidade" from="#fbbf24" mid="#f59e0b" to="#d97706" glowColor="#fbbf24" />
+          <motion.polygon
+            points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"
+            stroke="url(#grad-qualidade)"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            fill="url(#grad-qualidade)"
+            fillOpacity={isHovered ? 0.35 : 0.12}
+            filter="url(#glow-qualidade)"
+            animate={isHovered ? { rotate: [0, 6, -6, 0] } : {}}
+            transition={{ duration: 0.6 }}
+            style={{ transformOrigin: "12px 12px" }}
+          />
+          {/* Inner sparkle */}
+          <motion.circle
+            cx="12"
+            cy="12"
+            r="2"
+            fill="#fbbf24"
+            animate={isHovered ? { scale: [1, 1.5, 1], opacity: [0.8, 0.3, 0.8] } : {}}
+            transition={{ duration: 0.8, repeat: Infinity }}
+          />
+        </motion.svg>
       );
 
     case "contratos":
-      // Contracts: Deep rose signature page with pen
       return (
-        <div className={`relative flex items-center justify-center ${hoverClass}`}>
-          <svg viewBox="0 0 24 24" className={className} fill="none" strokeWidth="2">
-            <defs>
-              <linearGradient id="contratos-grad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stopColor="#fb7185" /> {/* Rose 400 */}
-                <stop offset="50%" stopColor="#f43f5e" /> {/* Rose 500 */}
-                <stop offset="100%" stopColor="#be123c" /> {/* Rose 700 */}
-              </linearGradient>
-              <filter id="glow-contratos" x="-20%" y="-20%" width="140%" height="140%">
-                <feDropShadow dx="0" dy="2" stdDeviation="2" floodColor="#f43f5e" floodOpacity="0.4" />
-              </filter>
-            </defs>
-            <path
-              d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"
-              stroke="url(#contratos-grad)"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              filter="url(#glow-contratos)"
-            />
-            <polyline points="14 2 14 8 20 8" stroke="#fb7185" />
-            <path
-              d="M8 13h6M8 17h4"
-              stroke="url(#contratos-grad)"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            />
-          </svg>
-        </div>
+        <motion.svg viewBox="0 0 24 24" className={className} fill="none" strokeWidth="1.8" {...floatAnim}>
+          <Defs id="contratos" from="#fb7185" mid="#f43f5e" to="#be123c" glowColor="#f43f5e" />
+          {/* Document */}
+          <path
+            d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8L14 2z"
+            fill="url(#grad-contratos)"
+            fillOpacity="0.12"
+            stroke="url(#grad-contratos)"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            filter="url(#glow-contratos)"
+          />
+          <polyline points="14 2 14 8 20 8" stroke="#fb7185" strokeLinecap="round" strokeLinejoin="round" />
+          {/* Lines */}
+          <path d="M8 13h8" stroke="url(#grad-contratos)" strokeLinecap="round" />
+          <path d="M8 17h5" stroke="url(#grad-contratos)" strokeLinecap="round" />
+          {/* Pen / signature sparkle */}
+          <motion.circle
+            cx="18"
+            cy="17"
+            r="2"
+            fill="#f43f5e"
+            fillOpacity="0.8"
+            animate={isHovered ? { scale: [1, 0, 1], opacity: [1, 0, 1] } : {}}
+            transition={{ duration: 0.5, repeat: Infinity, delay: 0.2 }}
+          />
+        </motion.svg>
       );
 
     default:

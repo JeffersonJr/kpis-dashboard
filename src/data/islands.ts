@@ -42,6 +42,7 @@ export interface Island {
   spark: number[];
   metrics: DetailMetric[];
   warnings?: string[];
+  suggestions?: string[]; // parallel array: suggestion[i] fixes warning[i]
 }
 
 export const islands: Island[] = [
@@ -66,6 +67,11 @@ export const islands: Island[] = [
       "3 captações pendentes de validação de certidões judiciais",
       "Taxa de captação na Região Norte caiu 5%"
     ],
+    suggestions: [
+      "Agende sessão fotográfica com parceiro credenciado esta semana",
+      "Acione o jurídico para concluir as certidões pendentes em até 48h",
+      "Reforce prospecção ativa na Região Norte com meta de +10 imóveis/mês"
+    ],
   },
   {
     id: "redes",
@@ -88,6 +94,11 @@ export const islands: Island[] = [
       "Demora média de 24h para responder comentários no Facebook",
       "Ritmo de novos seguidores desacelerou em relação ao mês passado"
     ],
+    suggestions: [
+      "Aumente a frequência de Reels para 5x/semana e use hashtags de nicho",
+      "Defina SLA de 2h para respostas e use bot de triagem no Messenger",
+      "Lance campanha de indicação: seguidores que trouxerem amigos ganham brinde"
+    ],
   },
   {
     id: "anuncios",
@@ -109,6 +120,10 @@ export const islands: Island[] = [
       "Anúncios duplicados detectados no portal Zap Imóveis",
       "CPL (Custo por Lead) na campanha Higienópolis subiu 18%"
     ],
+    suggestions: [
+      "Revise e remova duplicatas no Zap hoje; implemente checklist de publicação",
+      "Pause os anúncios de maior CPL e redistribua verba para criativos de melhor desempenho"
+    ],
   },
   {
     id: "pessoas",
@@ -129,6 +144,10 @@ export const islands: Island[] = [
     warnings: [
       "2 corretores recém-contratados sem mentor alocado",
       "Taxa de turnover anual está em 15% (limite recomendado: 12%)"
+    ],
+    suggestions: [
+      "Designe um mentor sênior para cada novo corretor até o final da semana",
+      "Implemente pesquisa mensal de clima e 1:1 quinzenal para reduzir insatisfação"
     ],
   },
   {
@@ -152,6 +171,11 @@ export const islands: Island[] = [
       "Conversão de 'Visita Realizada' para 'Proposta' caiu 4.2%",
       "Tempo médio de primeira resposta fora do horário comercial está em 11h"
     ],
+    suggestions: [
+      "Acione gestor de plantão agora para redistribuir esses 8 leads entre a equipe",
+      "Realize treinamento de objeções e revise o script de abordagem pós-visita",
+      "Configure auto-resposta no WhatsApp fora do horário com previsão de retorno"
+    ],
   },
   {
     id: "financeiro",
@@ -171,6 +195,9 @@ export const islands: Island[] = [
     ],
     warnings: [
       "2 faturas de comissão em atraso há mais de 15 dias"
+    ],
+    suggestions: [
+      "Entre em contato direto com os clientes inadimplentes e ofereça parcelamento com desconto de juros"
     ],
   },
   {
@@ -193,6 +220,10 @@ export const islands: Island[] = [
       "Tempo de liquidez média (47 dias) aumentou em relação ao mês anterior (42 dias)",
       "Carência de dados atualizados de lançamentos concorrentes na Zona Oeste"
     ],
+    suggestions: [
+      "Revise precificação dos imóveis com liquidez acima de 50 dias e ofereça desconto estratégico",
+      "Acione inteligência de mercado para mapear lançamentos concorrentes na Zona Oeste esta semana"
+    ],
   },
   {
     id: "qualidade",
@@ -214,6 +245,10 @@ export const islands: Island[] = [
       "3 avaliações negativas no pós-venda sem plano de ação registrado",
       "Índice de detratores subiu de 4% para 6%"
     ],
+    suggestions: [
+      "Abra chamado de SAC para cada avaliação negativa e envie pesquisa de satisfação em 24h",
+      "Crie programa de reconquista: entre em contato com detratores e ofereça benefício exclusivo"
+    ],
   },
   {
     id: "contratos",
@@ -234,6 +269,10 @@ export const islands: Island[] = [
     warnings: [
       "Tempo médio para análise jurídica de propostas subiu para 48h (meta: 24h)",
       "1 proposta de alto valor expirando nas próximas 24h sem retorno do cliente"
+    ],
+    suggestions: [
+      "Priorize as propostas mais antigas na fila jurídica e contrate suporte temporário se necessário",
+      "Ligue agora para o cliente da proposta em vencimento e ofereça extensão do prazo com bônus"
     ],
   },
 ];

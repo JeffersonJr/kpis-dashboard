@@ -71,7 +71,6 @@ export function TourGuide({ isActive, onClose }: TourGuideProps) {
 
     const step = TOUR_STEPS[currentStep];
     if (!step || !step.targetSelector) {
-      // Welcome step or no selector: hide spotlight
       setHighlightStyle({ display: "none" });
       return;
     }
@@ -80,33 +79,40 @@ export function TourGuide({ isActive, onClose }: TourGuideProps) {
       const element = document.querySelector(step.targetSelector as string);
       if (element) {
         const rect = element.getBoundingClientRect();
+        const pad = 10;
+        // Use position:fixed so we work in viewport coordinates directly
+        // (getBoundingClientRect already returns viewport coords, no scroll offset needed)
         setHighlightStyle({
-          top: `${rect.top + window.scrollY - 8}px`,
-          left: `${rect.left + window.scrollX - 8}px`,
-          width: `${rect.width + 16}px`,
-          height: `${rect.height + 16}px`,
-          position: "absolute",
-          borderRadius: "16px",
-          boxShadow: "0 0 0 9999px rgba(0, 0, 0, 0.65)",
-          zIndex: 40,
-          transition: "all 0.3s ease",
+          position: "fixed",
+          top: `${rect.top - pad}px`,
+          left: `${rect.left - pad}px`,
+          width: `${rect.width + pad * 2}px`,
+          height: `${rect.height + pad * 2}px`,
+          borderRadius: "18px",
+          // Big box-shadow creates the dark overlay everywhere EXCEPT this element
+          boxShadow: "0 0 0 9999px rgba(0,0,0,0.72)",
+          // Glowing ring so the target element stands out
+          outline: "2.5px solid rgba(255,255,255,0.45)",
+          outlineOffset: "0px",
+          zIndex: 48,
+          transition: "top 0.35s cubic-bezier(0.22,1,0.36,1), left 0.35s cubic-bezier(0.22,1,0.36,1), width 0.35s cubic-bezier(0.22,1,0.36,1), height 0.35s cubic-bezier(0.22,1,0.36,1)",
           pointerEvents: "none",
         });
 
-        // Scroll target into view
-        element.scrollIntoView({ behavior: "smooth", block: "center" });
+        element.scrollIntoView({ behavior: "smooth", block: "nearest" });
       } else {
         setHighlightStyle({ display: "none" });
       }
     };
 
-    // Delay slightly to allow layout changes
-    const timer = setTimeout(updateHighlight, 300);
+    const timer = setTimeout(updateHighlight, 320);
     window.addEventListener("resize", updateHighlight);
-    
+    window.addEventListener("scroll", updateHighlight, true);
+
     return () => {
       clearTimeout(timer);
       window.removeEventListener("resize", updateHighlight);
+      window.removeEventListener("scroll", updateHighlight, true);
     };
   }, [currentStep, isActive]);
 
@@ -130,18 +136,18 @@ export function TourGuide({ isActive, onClose }: TourGuideProps) {
   };
 
   return (
-    <div className="fixed inset-0 z-40 overflow-y-auto pointer-events-auto">
+    <div className="fixed inset-0 z-[48] pointer-events-none">
       {/* Dark spotlight backdrop — not shown on welcome step */}
       {currentStep > 0 && currentStep < TOUR_STEPS.length && (
         <div style={highlightStyle} />
       )}
       {/* Welcome step: soft gradient overlay */}
       {currentStep === 0 && (
-        <div className="absolute inset-0 bg-gradient-to-br from-background/95 via-background/90 to-primary/10" />
+        <div className="pointer-events-auto fixed inset-0 bg-gradient-to-br from-background/95 via-background/90 to-primary/10" />
       )}
 
-      {/* Tour Dialog */}
-      <div className="relative z-50 flex min-h-screen items-center justify-center p-4">
+      {/* Tour Dialog — sits above everything, centered, pointer-events restored */}
+      <div className="pointer-events-auto fixed inset-0 z-[52] flex items-center justify-center p-4">
         <AnimatePresence mode="wait">
           {currentStep < TOUR_STEPS.length ? (
             step.isWelcome ? (

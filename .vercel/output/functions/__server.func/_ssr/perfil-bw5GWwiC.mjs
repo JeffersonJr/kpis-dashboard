@@ -1,7 +1,7 @@
 import { n as require_jsx_runtime } from "../_libs/react+tanstack__react-query.mjs";
 import { u as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { t as motion } from "../_libs/framer-motion.mjs";
-import { $ as ArrowLeft, A as Mail, C as Phone, K as Building2, P as Clock, W as Camera, X as Award, c as TrendingUp, g as Shield, u as Target, w as PenLine } from "../_libs/lucide-react.mjs";
+import { $ as Award, I as Clock, T as PenLine, Y as Building2, c as TrendingUp, g as Shield, j as Mail, nt as ArrowLeft, q as Camera, u as Target, w as Phone } from "../_libs/lucide-react.mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/perfil-bw5GWwiC.js
 var import_jsx_runtime = require_jsx_runtime();
 var stats = [
