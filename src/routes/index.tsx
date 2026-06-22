@@ -18,6 +18,7 @@ import {
   HelpCircle,
   Moon,
   Sun,
+  LogOut,
 } from "lucide-react";
 import { getFilteredIslands, overview } from "@/data/islands";
 import { IslandCard } from "@/components/dashboard/IslandCard";
@@ -423,6 +424,14 @@ function Header({
                     )} />
                   </span>
                 </button>
+                <div className="border-t border-border/80 my-1" />
+                <Link
+                  to="/login"
+                  className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs text-critical hover:bg-critical-soft transition-colors"
+                >
+                  <LogOut className="h-4 w-4" />
+                  Sair do Painel
+                </Link>
               </div>
 
             )}

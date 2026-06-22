@@ -1,4 +1,4 @@
-import { A as Megaphone, K as ChartLine, P as FilePenLine, S as Route, Y as Building2, a as Users, f as Star, n as Wallet, v as Share2 } from "../_libs/lucide-react.mjs";
+import { A as Megaphone, I as FilePenLine, J as ChartLine, S as Route, Z as Building2, a as Users, f as Star, n as Wallet, v as Share2 } from "../_libs/lucide-react.mjs";
 //#region node_modules/.nitro/vite/services/ssr/assets/islands-DY4h3H0t.js
 function getHealthStatus(health) {
 	if (health >= 90) return "saudavel";

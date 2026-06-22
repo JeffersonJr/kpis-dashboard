@@ -3,10 +3,10 @@ import { t as cn } from "./utils-C_uf36nf.mjs";
 import { n as require_jsx_runtime, r as require_react } from "../_libs/react+tanstack__react-query.mjs";
 import { u as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { n as AnimatePresence, t as motion } from "../_libs/framer-motion.mjs";
-import { C as RotateCcw, D as Moon, G as Check, H as ChevronUp, I as Clock, J as Calendar, M as Lightbulb, O as Mic, Q as Bell, R as CircleQuestionMark, U as ChevronRight, W as ChevronDown, Z as Bot, _ as ShieldAlert, b as Send, d as Sun, et as ArrowUpRight, h as SlidersHorizontal, i as Volume2, k as MicOff, l as Trash2, o as User, p as Sparkles, r as VolumeX, rt as ArrowDownRight, s as TriangleAlert, t as X, tt as ArrowRight, x as Search, y as Settings, z as CircleCheck } from "../_libs/lucide-react.mjs";
+import { $ as Bot, B as CircleQuestionMark, C as RotateCcw, D as Moon, G as ChevronRight, K as ChevronDown, M as LogOut, O as Mic, P as Lightbulb, R as Clock, V as CircleCheck, W as ChevronUp, X as Calendar, _ as ShieldAlert, at as ArrowDownRight, b as Send, d as Sun, et as Bell, h as SlidersHorizontal, i as Volume2, k as MicOff, l as Trash2, nt as ArrowUpRight, o as User, p as Sparkles, q as Check, r as VolumeX, rt as ArrowRight, s as TriangleAlert, t as X, x as Search, y as Settings } from "../_libs/lucide-react.mjs";
 import { i as statusLabel, r as overview, t as getFilteredIslands } from "./islands-DY4h3H0t.mjs";
 import { t as IslandIcon } from "./IslandIcon-BpbvIDC2.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-DdT8Ubbi.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-FusNdxDm.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var statusDot = {
@@ -1821,6 +1821,12 @@ function Header({ onOpenAlbert, isNotificationsOpen, setIsNotificationsOpen, isP
 										className: cn("relative inline-flex h-5 w-9 items-center rounded-full transition-colors duration-200", isDarkMode ? "bg-primary" : "bg-secondary"),
 										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: cn("inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow transition-transform duration-200", isDarkMode ? "translate-x-4" : "translate-x-1") })
 									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "border-t border-border/80 my-1" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
+									to: "/login",
+									className: "flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs text-critical hover:bg-critical-soft transition-colors",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogOut, { className: "h-4 w-4" }), "Sair do Painel"]
 								})
 							]
 						})]

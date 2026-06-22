@@ -1,6 +1,6 @@
 import "../_runtime.mjs";
 import { n as require_jsx_runtime, r as require_react } from "../_libs/react+tanstack__react-query.mjs";
-import { C as rootRouteId, E as invariant, S as isResolvedRedirect, b as executeRewriteInput, i as RouterProvider, t as renderRouterToStream, w as isNotFound, x as isRedirect, y as resolveManifestAssetLink } from "../_libs/@tanstack/react-router+[...].mjs";
+import { C as isResolvedRedirect, D as invariant, S as isRedirect, T as isNotFound, b as resolveManifestAssetLink, i as RouterProvider, t as renderRouterToStream, w as rootRouteId, x as executeRewriteInput } from "../_libs/@tanstack/react-router+[...].mjs";
 import { n as createMemoryHistory } from "../_libs/tanstack__history.mjs";
 import { a as getOrigin, c as createSerializationAdapter, d as au, f as ou, i as getNormalizedURL, l as makeSerovalPlugin, n as mergeHeaders, o as defaultSerovalPlugins, r as attachRouterServerSsrUtils, s as createRawStreamRPCPlugin, t as defineHandlerCallback, u as Iu } from "../_libs/@tanstack/router-core+[...].mjs";
 import { n as toResponse, t as H3Event } from "../_libs/h3-v2+srvx.mjs";
@@ -83,7 +83,7 @@ var HEADERS = { TSS_SHELL: "X-TSS_SHELL" };
 * the dev styles URL for route-scoped CSS collection.
 */
 async function getStartManifest(matchedRoutes) {
-	const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-BSEAQ41-.mjs");
+	const { tsrStartManifest } = await import("../_tanstack-start-manifest_v-BQlJrAZl.mjs");
 	const startManifest = tsrStartManifest();
 	const rootRoute = startManifest.routes[rootRouteId] = startManifest.routes["__root__"] || {};
 	rootRoute.assets = rootRoute.assets || [];
@@ -733,7 +733,7 @@ var baseManifestPromise;
 var cachedFinalManifestPromise;
 async function loadEntries() {
 	const [routerEntry, startEntry, pluginAdapters] = await Promise.all([
-		import("./router-DMHeNZpB.mjs"),
+		import("./router-BP-k7dKL.mjs"),
 		import("./start-ObTnauo7.mjs"),
 		import("../__23tanstack-start-plugin-adapters-BzCA6dXo.mjs")
 	]);

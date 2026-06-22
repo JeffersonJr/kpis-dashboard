@@ -609,6 +609,44 @@ var Lightbulb = createLucideIcon("lightbulb", [
 * This source code is licensed under the ISC license.
 * See the LICENSE file in the root directory of this source tree.
 */
+var Lock = createLucideIcon("lock", [["rect", {
+	width: "18",
+	height: "11",
+	x: "3",
+	y: "11",
+	rx: "2",
+	ry: "2",
+	key: "1w4ew1"
+}], ["path", {
+	d: "M7 11V7a5 5 0 0 1 10 0v4",
+	key: "fwvmzm"
+}]]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
+var LogOut = createLucideIcon("log-out", [
+	["path", {
+		d: "m16 17 5-5-5-5",
+		key: "1bji2h"
+	}],
+	["path", {
+		d: "M21 12H9",
+		key: "dn1m92"
+	}],
+	["path", {
+		d: "M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4",
+		key: "1uf3rs"
+	}]
+]);
+/**
+* @license lucide-react v0.575.0 - ISC
+*
+* This source code is licensed under the ISC license.
+* See the LICENSE file in the root directory of this source tree.
+*/
 var Mail = createLucideIcon("mail", [["path", {
 	d: "m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7",
 	key: "132q7q"
@@ -1290,4 +1328,4 @@ var X = createLucideIcon("x", [["path", {
 	key: "d8bk6v"
 }]]);
 //#endregion
-export { Award as $, Megaphone as A, CircleCheckBig as B, RotateCcw as C, Moon as D, Palette as E, Database as F, Check as G, ChevronUp as H, Clock as I, Calendar as J, ChartLine as K, CircleX as L, Lightbulb as M, Globe as N, Mic as O, FilePenLine as P, Bell as Q, CircleQuestionMark as R, Route as S, PenLine as T, ChevronRight as U, CircleAlert as V, ChevronDown as W, Brain as X, Building2 as Y, Bot as Z, ShieldAlert as _, Users as a, Send as b, TrendingUp as c, Sun as d, ArrowUpRight as et, Star as f, Shield as g, SlidersHorizontal as h, Volume2 as i, Activity as it, Mail as j, MicOff as k, Trash2 as l, SlidersVertical as m, Wallet as n, ArrowLeft as nt, User as o, Sparkles as p, Camera as q, VolumeX as r, ArrowDownRight as rt, TriangleAlert as s, X as t, ArrowRight as tt, Target as u, Share2 as v, Phone as w, Search as x, Settings as y, CircleCheck as z };
+export { Bot as $, Megaphone as A, CircleQuestionMark as B, RotateCcw as C, Moon as D, Palette as E, Globe as F, ChevronRight as G, CircleCheckBig as H, FilePenLine as I, ChartLine as J, ChevronDown as K, Database as L, LogOut as M, Lock as N, Mic as O, Lightbulb as P, Brain as Q, Clock as R, Route as S, PenLine as T, CircleAlert as U, CircleCheck as V, ChevronUp as W, Calendar as X, Camera as Y, Building2 as Z, ShieldAlert as _, Users as a, ArrowDownRight as at, Send as b, TrendingUp as c, Sun as d, Bell as et, Star as f, Shield as g, SlidersHorizontal as h, Volume2 as i, ArrowLeft as it, Mail as j, MicOff as k, Trash2 as l, SlidersVertical as m, Wallet as n, ArrowUpRight as nt, User as o, Activity as ot, Sparkles as p, Check as q, VolumeX as r, ArrowRight as rt, TriangleAlert as s, X as t, Award as tt, Target as u, Share2 as v, Phone as w, Search as x, Settings as y, CircleX as z };
