@@ -2,10 +2,10 @@ import { o as __toESM } from "../_runtime.mjs";
 import { n as require_jsx_runtime, r as require_react, t as QueryClientProvider } from "../_libs/react+tanstack__react-query.mjs";
 import { a as createRouter, c as createFileRoute, f as useRouter, l as createRootRouteWithContext, n as Scripts, o as Outlet, r as HeadContent, s as lazyRouteComponent, u as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { t as QueryClient } from "../_libs/tanstack__query-core.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/router-C0NQt1X3.js
+//#region node_modules/.nitro/vite/services/ssr/assets/router-dijixGWl.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
-var styles_default = "/assets/styles-D7aIVGWL.css";
+var styles_default = "/assets/styles-C9bQjxAr.css";
 function reportLovableError(error, context = {}) {
 	if (typeof window === "undefined") return;
 	window.__lovableEvents?.captureException?.(error, {
@@ -86,7 +86,7 @@ function ErrorComponent({ error, reset }) {
 		})
 	});
 }
-var Route$4 = createRootRouteWithContext()({
+var Route$6 = createRootRouteWithContext()({
 	head: () => ({
 		meta: [
 			{ charSet: "utf-8" },
@@ -172,14 +172,14 @@ function RootShell({ children }) {
 	});
 }
 function RootComponent() {
-	const { queryClient } = Route$4.useRouteContext();
+	const { queryClient } = Route$6.useRouteContext();
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(QueryClientProvider, {
 		client: queryClient,
 		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Outlet, {})
 	});
 }
 var BASE_URL = "";
-var Route$3 = createFileRoute("/sitemap.xml")({ server: { handlers: { GET: async () => {
+var Route$5 = createFileRoute("/sitemap.xml")({ server: { handlers: { GET: async () => {
 	const xml = [
 		`<?xml version="1.0" encoding="UTF-8"?>`,
 		`<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">`,
@@ -201,15 +201,25 @@ var Route$3 = createFileRoute("/sitemap.xml")({ server: { handlers: { GET: async
 		"Cache-Control": "public, max-age=3600"
 	} });
 } } } });
-var $$splitComponentImporter$2 = () => import("./diagnostico-ClPLLOh8.mjs");
-var Route$2 = createFileRoute("/diagnostico")({
+var $$splitComponentImporter$4 = () => import("./perfil-bw5GWwiC.mjs");
+var Route$4 = createFileRoute("/perfil")({
+	head: () => ({ meta: [{ title: "Meu Perfil — Cérebro do CRM" }] }),
+	component: lazyRouteComponent($$splitComponentImporter$4, "component")
+});
+var $$splitComponentImporter$3 = () => import("./diagnostico-D18UJtz7.mjs");
+var Route$3 = createFileRoute("/diagnostico")({
 	head: () => ({ meta: [{ title: "Diagnóstico Completo — Cérebro do CRM" }, {
 		name: "description",
 		content: "Relatório operacional detalhado e plano de ação gerado pela Inteligência Artificial Albert."
 	}] }),
+	component: lazyRouteComponent($$splitComponentImporter$3, "component")
+});
+var $$splitComponentImporter$2 = () => import("./configuracoes-DBLyt_dF.mjs");
+var Route$2 = createFileRoute("/configuracoes")({
+	head: () => ({ meta: [{ title: "Configurações — Cérebro do CRM" }] }),
 	component: lazyRouteComponent($$splitComponentImporter$2, "component")
 });
-var $$splitComponentImporter$1 = () => import("./routes-IK6ZU4DR.mjs");
+var $$splitComponentImporter$1 = () => import("./routes-D5s4_5XI.mjs");
 var Route$1 = createFileRoute("/")({
 	head: () => ({ meta: [
 		{ title: "Cérebro do CRM — Visão por Ilhas" },
@@ -228,36 +238,48 @@ var Route$1 = createFileRoute("/")({
 	] }),
 	component: lazyRouteComponent($$splitComponentImporter$1, "component")
 });
-var $$splitComponentImporter = () => import("./ilha._id-C0hGEpun.mjs");
+var $$splitComponentImporter = () => import("./ilha._id-Nvbu465J.mjs");
 var Route = createFileRoute("/ilha/$id")({
 	head: () => ({ meta: [{ title: "Detalhamento da Ilha — Cérebro do CRM" }] }),
 	component: lazyRouteComponent($$splitComponentImporter, "component")
 });
-var SitemapDotxmlRoute = Route$3.update({
+var SitemapDotxmlRoute = Route$5.update({
 	id: "/sitemap.xml",
 	path: "/sitemap.xml",
-	getParentRoute: () => Route$4
+	getParentRoute: () => Route$6
 });
-var DiagnosticoRoute = Route$2.update({
+var PerfilRoute = Route$4.update({
+	id: "/perfil",
+	path: "/perfil",
+	getParentRoute: () => Route$6
+});
+var DiagnosticoRoute = Route$3.update({
 	id: "/diagnostico",
 	path: "/diagnostico",
-	getParentRoute: () => Route$4
+	getParentRoute: () => Route$6
+});
+var ConfiguracoesRoute = Route$2.update({
+	id: "/configuracoes",
+	path: "/configuracoes",
+	getParentRoute: () => Route$6
 });
 var rootRouteChildren = {
 	IndexRoute: Route$1.update({
 		id: "/",
 		path: "/",
-		getParentRoute: () => Route$4
+		getParentRoute: () => Route$6
 	}),
+	ConfiguracoesRoute,
 	DiagnosticoRoute,
+	PerfilRoute,
 	SitemapDotxmlRoute,
 	IlhaIdRoute: Route.update({
 		id: "/ilha/$id",
 		path: "/ilha/$id",
-		getParentRoute: () => Route$4
+		getParentRoute: () => Route$6
 	})
 };
-var routeTree = Route$4._addFileChildren(rootRouteChildren)._addFileTypes();
+var routeTree = Route$6._addFileChildren(rootRouteChildren)._addFileTypes();
 var getRouter = () => {
 	return createRouter({
 		routeTree,

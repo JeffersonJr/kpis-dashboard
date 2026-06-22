@@ -1,10 +1,11 @@
+import { t as cn } from "./utils-C_uf36nf.mjs";
 import { n as require_jsx_runtime } from "../_libs/react+tanstack__react-query.mjs";
-import { B as ArrowLeft, H as Activity, O as CircleAlert, R as ArrowUpRight, V as ArrowDownRight } from "../_libs/lucide-react.mjs";
-import { n as islands } from "./islands-CUzS4T4W.mjs";
 import { d as useParams, u as Link } from "../_libs/@tanstack/react-router+[...].mjs";
+import { $ as ArrowLeft, Z as ArrowUpRight, et as ArrowDownRight, tt as Activity, z as CircleAlert } from "../_libs/lucide-react.mjs";
+import { n as islands } from "./islands-DYLf90G_.mjs";
 import { a as Area, i as XAxis, l as ResponsiveContainer, o as CartesianGrid, r as YAxis, t as AreaChart, u as Tooltip } from "../_libs/recharts+[...].mjs";
-import { n as cn, t as IslandIcon } from "./utils-DF2kRRzT.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/ilha._id-C0hGEpun.js
+import { t as IslandIcon } from "./IslandIcon-CV-ejlU1.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/ilha._id-Nvbu465J.js
 var import_jsx_runtime = require_jsx_runtime();
 var generateHistoryData = (islandId) => {
 	const seed = islandId.charCodeAt(0) % 5;

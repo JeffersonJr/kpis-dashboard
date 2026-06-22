@@ -1,17 +1,23 @@
 import { o as __toESM } from "../_runtime.mjs";
+import { t as cn } from "./utils-C_uf36nf.mjs";
 import { n as require_jsx_runtime, r as require_react } from "../_libs/react+tanstack__react-query.mjs";
-import { A as ChevronDown, C as Clock, E as CircleCheck, I as Bot, L as Bell, N as Calendar, O as CircleAlert, R as ArrowUpRight, T as CircleQuestionMark, V as ArrowDownRight, d as Sparkles, f as SlidersHorizontal, g as Search, h as Send, i as Volume2, j as Check, k as ChevronRight, l as Trash2, m as Settings, o as User, r as VolumeX, s as TriangleAlert, t as X, v as Mic, x as LogOut, y as MicOff, z as ArrowRight } from "../_libs/lucide-react.mjs";
-import { i as statusLabel, r as overview, t as getFilteredIslands } from "./islands-CUzS4T4W.mjs";
 import { u as Link } from "../_libs/@tanstack/react-router+[...].mjs";
 import { n as AnimatePresence, t as motion } from "../_libs/framer-motion.mjs";
-import { n as cn, t as IslandIcon } from "./utils-DF2kRRzT.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-IK6ZU4DR.js
+import { B as ChevronRight, D as Mic, E as Moon, G as Calendar, H as Check, I as CircleQuestionMark, J as Bot, L as CircleCheck, O as MicOff, P as Clock, Q as ArrowRight, S as RotateCcw, V as ChevronDown, Y as Bell, Z as ArrowUpRight, b as Search, d as Sun, et as ArrowDownRight, h as SlidersHorizontal, i as Volume2, l as Trash2, o as User, p as Sparkles, r as VolumeX, s as TriangleAlert, t as X, v as Settings, y as Send, z as CircleAlert } from "../_libs/lucide-react.mjs";
+import { i as statusLabel, r as overview, t as getFilteredIslands } from "./islands-DYLf90G_.mjs";
+import { t as IslandIcon } from "./IslandIcon-CV-ejlU1.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-D5s4_5XI.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var statusDot = {
 	saudavel: "bg-healthy",
 	atencao: "bg-warning",
 	critico: "bg-critical"
+};
+var statusBadge = {
+	saudavel: "bg-healthy-soft text-healthy",
+	atencao: "bg-warning-soft text-warning",
+	critico: "bg-critical-soft text-critical"
 };
 var islandStyles = {
 	captacao: {
@@ -154,10 +160,10 @@ function IslandCard({ island, selected, dimmed, onSelect }) {
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "mt-4 flex items-center gap-2",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: cn("h-2.5 w-2.5 rounded-full animate-pulse", statusDot[island.status]) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
-					className: cn("rounded-md px-2 py-0.5 text-xs font-semibold transition-colors duration-300", style.badgeBg, style.badgeText),
+					className: cn("rounded-md px-2 py-0.5 text-xs font-semibold transition-colors duration-300", statusBadge[island.status]),
 					children: [
 						statusLabel[island.status],
-						" ",
+						" · ",
 						island.health,
 						"%"
 					]
@@ -751,15 +757,15 @@ var TOUR_STEPS = [
 		position: "bottom"
 	},
 	{
-		targetSelector: ".grid-islands-container",
+		targetSelector: "#islands-grid-container",
 		title: "🏝️ Ilhas Operacionais",
-		content: "Os cards representam cada setor da imobiliária. A cor e a porcentagem indicam a saúde atual.",
+		content: "Os cards representam cada setor da imobiliária. A cor e a porcentagem indicam a saúde atual. Clique em qualquer ilha para ver os detalhes.",
 		position: "bottom"
 	},
 	{
-		targetSelector: ".grid-islands-container button:first-of-type",
+		targetSelector: "#islands-grid-container",
 		title: "📊 Métricas Rápidas",
-		content: "Clique em qualquer ilha para abrir o Drawer de detalhes na direita. Clique nela novamente para fechar.",
+		content: "Clique em qualquer ilha para abrir o Drawer de detalhes na direita. Clique nela novamente para fechar. Experimente agora!",
 		position: "right"
 	},
 	{
@@ -1013,6 +1019,283 @@ function TourGuide({ isActive, onClose }) {
 		]
 	});
 }
+var defaultFilters = {
+	statusFilters: [],
+	healthMin: 0,
+	healthMax: 100,
+	sortBy: "name",
+	showOnlyAlerts: false,
+	islandTypes: []
+};
+var STATUS_OPTIONS = [
+	{
+		id: "saudavel",
+		label: "Saudável",
+		color: "bg-healthy",
+		textColor: "text-healthy",
+		bgSoft: "bg-healthy-soft"
+	},
+	{
+		id: "atencao",
+		label: "Atenção",
+		color: "bg-warning",
+		textColor: "text-warning",
+		bgSoft: "bg-warning-soft"
+	},
+	{
+		id: "critico",
+		label: "Alerta",
+		color: "bg-critical",
+		textColor: "text-critical",
+		bgSoft: "bg-critical-soft"
+	}
+];
+var ISLAND_TYPES = [
+	"Captação de Imóveis",
+	"Redes Sociais",
+	"Anúncios",
+	"Pessoas e Equipe",
+	"Jornada do Cliente",
+	"Financeiro",
+	"Inteligência de Mercado",
+	"Qualidade",
+	"Contratos e Propostas"
+];
+var SORT_OPTIONS = [
+	{
+		id: "name",
+		label: "Nome (A-Z)"
+	},
+	{
+		id: "health-asc",
+		label: "Saúde (menor primeiro)"
+	},
+	{
+		id: "health-desc",
+		label: "Saúde (maior primeiro)"
+	},
+	{
+		id: "trend-desc",
+		label: "Tendência (maior)"
+	}
+];
+function ChipToggle({ active, onClick, children, colorClass }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+		onClick,
+		className: cn("inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold border transition-all duration-150", active ? cn("border-transparent text-foreground", colorClass ?? "bg-primary/10 text-primary") : "border-border bg-card text-muted-foreground hover:border-primary/30 hover:text-foreground"),
+		children: [active && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-3 w-3" }), children]
+	});
+}
+function AdvancedFiltersDrawer({ isOpen, onClose, onApply }) {
+	const [filters, setFilters] = (0, import_react.useState)(defaultFilters);
+	const toggleStatus = (id) => {
+		setFilters((prev) => ({
+			...prev,
+			statusFilters: prev.statusFilters.includes(id) ? prev.statusFilters.filter((s) => s !== id) : [...prev.statusFilters, id]
+		}));
+	};
+	const toggleIsland = (name) => {
+		setFilters((prev) => ({
+			...prev,
+			islandTypes: prev.islandTypes.includes(name) ? prev.islandTypes.filter((n) => n !== name) : [...prev.islandTypes, name]
+		}));
+	};
+	const handleReset = () => setFilters(defaultFilters);
+	const handleApply = () => {
+		onApply(filters);
+		onClose();
+	};
+	const activeCount = filters.statusFilters.length + filters.islandTypes.length + (filters.showOnlyAlerts ? 1 : 0) + (filters.healthMin > 0 || filters.healthMax < 100 ? 1 : 0) + (filters.sortBy !== "name" ? 1 : 0);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AnimatePresence, { children: isOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
+		initial: { opacity: 0 },
+		animate: { opacity: 1 },
+		exit: { opacity: 0 },
+		onClick: onClose,
+		className: "fixed inset-0 z-40 bg-black/40 backdrop-blur-sm"
+	}, "backdrop"), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
+		initial: { x: "100%" },
+		animate: { x: 0 },
+		exit: { x: "100%" },
+		transition: {
+			type: "spring",
+			stiffness: 320,
+			damping: 32
+		},
+		className: "fixed right-0 top-0 z-50 flex h-full w-full max-w-md flex-col bg-card shadow-[var(--shadow-float)] border-l border-border",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-center justify-between border-b border-border/80 px-5 py-4",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-2",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SlidersHorizontal, { className: "h-5 w-5 text-primary" }),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+							className: "font-display text-base font-bold text-foreground",
+							children: "Filtros Avançados"
+						}),
+						activeCount > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "flex h-5 w-5 items-center justify-center rounded-full bg-primary text-[10px] font-bold text-primary-foreground",
+							children: activeCount
+						})
+					]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					onClick: onClose,
+					className: "rounded-xl p-2 text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-5 w-5" })
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex-1 overflow-y-auto px-5 py-5 space-y-7",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+							className: "block text-[11px] font-bold uppercase tracking-wider text-muted-foreground/80 mb-3",
+							children: "Status de Saúde"
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							className: "flex flex-wrap gap-2",
+							children: STATUS_OPTIONS.map((opt) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ChipToggle, {
+								active: filters.statusFilters.includes(opt.id),
+								onClick: () => toggleStatus(opt.id),
+								colorClass: cn(opt.bgSoft, opt.textColor),
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: cn("h-2 w-2 rounded-full", opt.color) }), opt.label]
+							}, opt.id))
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "mt-3 rounded-xl bg-secondary/50 p-3 space-y-1.5 text-xs text-muted-foreground",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex justify-between",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "flex items-center gap-1.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-1.5 w-1.5 rounded-full bg-healthy" }), "Saudável"]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "font-mono font-semibold text-foreground",
+										children: "90% – 100%"
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex justify-between",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "flex items-center gap-1.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-1.5 w-1.5 rounded-full bg-warning" }), "Atenção"]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "font-mono font-semibold text-foreground",
+										children: "60% – 89%"
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex justify-between",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "flex items-center gap-1.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-1.5 w-1.5 rounded-full bg-critical" }), "Alerta"]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "font-mono font-semibold text-foreground",
+										children: "0% – 59%"
+									})]
+								})
+							]
+						})
+					] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+						className: "block text-[11px] font-bold uppercase tracking-wider text-muted-foreground/80 mb-3",
+						children: [
+							"Faixa de Saúde: ",
+							filters.healthMin,
+							"% – ",
+							filters.healthMax,
+							"%"
+						]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "space-y-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex justify-between text-xs text-muted-foreground mb-1.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Mínimo" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [filters.healthMin, "%"] })]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							type: "range",
+							min: 0,
+							max: 100,
+							value: filters.healthMin,
+							onChange: (e) => setFilters((prev) => ({
+								...prev,
+								healthMin: Math.min(Number(e.target.value), prev.healthMax - 5)
+							})),
+							className: "w-full accent-primary"
+						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex justify-between text-xs text-muted-foreground mb-1.5",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Máximo" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [filters.healthMax, "%"] })]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+							type: "range",
+							min: 0,
+							max: 100,
+							value: filters.healthMax,
+							onChange: (e) => setFilters((prev) => ({
+								...prev,
+								healthMax: Math.max(Number(e.target.value), prev.healthMin + 5)
+							})),
+							className: "w-full accent-primary"
+						})] })]
+					})] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+						className: "block text-[11px] font-bold uppercase tracking-wider text-muted-foreground/80 mb-3",
+						children: "Ordenar por"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "grid grid-cols-2 gap-2",
+						children: SORT_OPTIONS.map((opt) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							onClick: () => setFilters((prev) => ({
+								...prev,
+								sortBy: opt.id
+							})),
+							className: cn("rounded-xl border px-3 py-2.5 text-left text-xs font-semibold transition-all", filters.sortBy === opt.id ? "border-primary/60 bg-primary/5 text-primary ring-1 ring-primary/20" : "border-border bg-secondary/30 text-muted-foreground hover:border-primary/30 hover:text-foreground"),
+							children: opt.label
+						}, opt.id))
+					})] }),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center justify-between rounded-2xl border border-border bg-secondary/30 px-4 py-3.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-sm font-semibold text-foreground",
+							children: "Somente com alertas"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-muted-foreground",
+							children: "Exibir apenas ilhas com avisos ativos"
+						})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							onClick: () => setFilters((prev) => ({
+								...prev,
+								showOnlyAlerts: !prev.showOnlyAlerts
+							})),
+							className: cn("relative inline-flex h-6 w-10 items-center rounded-full transition-colors duration-200", filters.showOnlyAlerts ? "bg-primary" : "bg-secondary"),
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: cn("inline-block h-4 w-4 transform rounded-full bg-white shadow transition-transform duration-200", filters.showOnlyAlerts ? "translate-x-5" : "translate-x-1") })
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+						className: "block text-[11px] font-bold uppercase tracking-wider text-muted-foreground/80 mb-3",
+						children: "Ilhas específicas"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: "flex flex-wrap gap-2",
+						children: ISLAND_TYPES.map((name) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChipToggle, {
+							active: filters.islandTypes.includes(name),
+							onClick: () => toggleIsland(name),
+							colorClass: "bg-primary/10 text-primary",
+							children: name
+						}, name))
+					})] })
+				]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "border-t border-border/80 px-5 py-4 flex gap-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					onClick: handleReset,
+					className: "inline-flex items-center gap-2 rounded-xl border border-border px-4 py-2.5 text-sm font-semibold text-muted-foreground hover:text-foreground hover:border-primary/40 transition-colors",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, { className: "h-4 w-4" }), "Limpar"]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					onClick: handleApply,
+					className: "flex-1 rounded-xl bg-primary py-2.5 text-sm font-bold text-primary-foreground hover:bg-primary/90 transition-transform active:scale-95",
+					children: ["Aplicar filtros ", activeCount > 0 && `(${activeCount})`]
+				})]
+			})
+		]
+	}, "drawer")] }) });
+}
 var initialAlerts = [
 	{
 		id: 1,
@@ -1040,6 +1323,9 @@ function Dashboard() {
 	const [selectedId, setSelectedId] = (0, import_react.useState)(null);
 	const [isAlbertOpen, setIsAlbertOpen] = (0, import_react.useState)(false);
 	const [isTourActive, setIsTourActive] = (0, import_react.useState)(false);
+	const [tourKey, setTourKey] = (0, import_react.useState)(0);
+	const [isAdvancedFiltersOpen, setIsAdvancedFiltersOpen] = (0, import_react.useState)(false);
+	const [_advancedFilters, setAdvancedFilters] = (0, import_react.useState)(null);
 	const [dateRange, setDateRange] = (0, import_react.useState)("01 – 31 Mai, 2025");
 	const [unit, setUnit] = (0, import_react.useState)("Todas as unidades");
 	const [team, setTeam] = (0, import_react.useState)("Todas as equipes");
@@ -1084,6 +1370,11 @@ function Dashboard() {
 		setIsTourActive(false);
 		localStorage.setItem("crm_tour_completed", "true");
 	};
+	const handleStartTour = () => {
+		setTourKey((k) => k + 1);
+		setIsTourActive(true);
+		setIsProfileOpen(false);
+	};
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "min-h-screen",
 		children: [
@@ -1095,7 +1386,7 @@ function Dashboard() {
 				setIsProfileOpen,
 				alertsList,
 				onClearAlert: handleClearAlert,
-				onStartTour: () => setIsTourActive(true)
+				onStartTour: handleStartTour
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
 				className: "mx-auto max-w-7xl px-4 pb-16 sm:px-6",
@@ -1105,7 +1396,8 @@ function Dashboard() {
 					unit,
 					setUnit,
 					team,
-					setTeam
+					setTeam,
+					onOpenAdvancedFilters: () => setIsAdvancedFiltersOpen(true)
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "grid grid-cols-1 gap-6 lg:grid-cols-[1fr_340px]",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
@@ -1128,7 +1420,8 @@ function Dashboard() {
 									})]
 								})]
 							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-								className: "grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 xl:grid-cols-3 grid-islands-container",
+								id: "islands-grid-container",
+								className: "grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 xl:grid-cols-3",
 								children: filteredIslands.map((island) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(IslandCard, {
 									island,
 									selected: selected?.id === island.id,
@@ -1150,6 +1443,11 @@ function Dashboard() {
 				island: selected,
 				onClose: () => setSelectedId(null)
 			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AdvancedFiltersDrawer, {
+				isOpen: isAdvancedFiltersOpen,
+				onClose: () => setIsAdvancedFiltersOpen(false),
+				onApply: (filters) => setAdvancedFilters(filters)
+			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlbertModal, {
 				isOpen: isAlbertOpen,
 				onClose: () => setIsAlbertOpen(false)
@@ -1157,7 +1455,7 @@ function Dashboard() {
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TourGuide, {
 				isActive: isTourActive,
 				onClose: handleCloseTour
-			})
+			}, tourKey)
 		]
 	});
 }
@@ -1282,17 +1580,23 @@ function Header({ onOpenAlbert, isNotificationsOpen, setIsNotificationsOpen, isP
 								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: "h-4 w-4 text-muted-foreground" })
 							]
 						}), isProfileOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-							className: "absolute right-0 mt-2 w-56 rounded-2xl border border-border bg-card p-1.5 shadow-[var(--shadow-float)] z-30 animate-in fade-in slide-in-from-top-2 duration-150",
+							className: "absolute right-0 mt-2 w-60 rounded-2xl border border-border bg-card p-1.5 shadow-[var(--shadow-float)] z-30 animate-in fade-in slide-in-from-top-2 duration-150",
 							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-									className: "px-3 py-2 border-b border-border/80 mb-1",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-xs font-semibold text-foreground",
-										children: "Johan Silva"
-									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-										className: "text-[10px] text-muted-foreground",
-										children: "johan@crmcerebro.com"
-									})]
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "px-3 py-2.5 border-b border-border/80 mb-1",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										className: "flex items-center gap-2.5",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-sm font-bold text-primary-foreground",
+											children: "J"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-xs font-semibold text-foreground",
+											children: "Johan Silva"
+										}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+											className: "text-[10px] text-muted-foreground",
+											children: "johan@crmcerebro.com"
+										})] })]
+									})
 								}),
 								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 									onClick: () => {
@@ -1300,13 +1604,24 @@ function Header({ onOpenAlbert, isNotificationsOpen, setIsNotificationsOpen, isP
 										onStartTour();
 									},
 									className: "flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs text-primary font-bold hover:bg-primary/5 transition-colors",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleQuestionMark, { className: "h-4 w-4" }), "Iniciar Tour Guiado"]
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleQuestionMark, { className: "h-4 w-4" }),
+										"Iniciar Tour Guiado",
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "ml-auto text-[10px] bg-primary/10 px-1.5 py-0.5 rounded font-mono",
+											children: "Tour"
+										})
+									]
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
+									to: "/perfil",
+									onClick: () => setIsProfileOpen(false),
 									className: "flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(User, { className: "h-4 w-4" }), "Meu Perfil"]
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
+									to: "/configuracoes",
+									onClick: () => setIsProfileOpen(false),
 									className: "flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Settings, { className: "h-4 w-4" }), "Configurações"]
 								}),
@@ -1315,16 +1630,11 @@ function Header({ onOpenAlbert, isNotificationsOpen, setIsNotificationsOpen, isP
 									className: "flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors",
 									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
 										className: "flex items-center gap-2",
-										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-4 w-4 rounded-full border-2 border-current" }), "Modo Escuro"]
+										children: [isDarkMode ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Moon, { className: "h-4 w-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sun, { className: "h-4 w-4" }), "Modo Escuro"]
 									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-										className: "text-[10px] bg-secondary px-1.5 py-0.5 rounded font-mono",
-										children: isDarkMode ? "ON" : "OFF"
+										className: cn("relative inline-flex h-5 w-9 items-center rounded-full transition-colors duration-200", isDarkMode ? "bg-primary" : "bg-secondary"),
+										children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: cn("inline-block h-3.5 w-3.5 transform rounded-full bg-white shadow transition-transform duration-200", isDarkMode ? "translate-x-4" : "translate-x-1") })
 									})]
-								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "border-t border-border/80 my-1" }),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-									className: "flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs text-critical hover:bg-critical-soft transition-colors",
-									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogOut, { className: "h-4 w-4" }), "Sair do Painel"]
 								})
 							]
 						})]
@@ -1334,7 +1644,7 @@ function Header({ onOpenAlbert, isNotificationsOpen, setIsNotificationsOpen, isP
 		})
 	});
 }
-function FilterBar({ dateRange, setDateRange, unit, setUnit, team, setTeam }) {
+function FilterBar({ dateRange, setDateRange, unit, setUnit, team, setTeam, onOpenAdvancedFilters }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		id: "filter-bar-container",
 		className: "flex flex-wrap items-center gap-3 py-6",
@@ -1374,6 +1684,7 @@ function FilterBar({ dateRange, setDateRange, unit, setUnit, team, setTeam }) {
 				onChange: setTeam
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+				onClick: () => onOpenAdvancedFilters(),
 				className: "ml-auto inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-2 text-sm font-medium text-foreground transition-all hover:border-primary/40 hover:bg-secondary/40 shadow-[var(--shadow-soft)]",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SlidersHorizontal, { className: "h-4 w-4 text-primary" }), "Filtros Avançados"]
 			})

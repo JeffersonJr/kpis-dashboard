@@ -17,6 +17,12 @@ const statusDot: Record<Island["status"], string> = {
   critico: "bg-critical",
 };
 
+const statusBadge: Record<Island["status"], string> = {
+  saudavel: "bg-healthy-soft text-healthy",
+  atencao: "bg-warning-soft text-warning",
+  critico: "bg-critical-soft text-critical",
+};
+
 interface IslandStyle {
   borderAccent: string;
   bgGlow: string;
@@ -181,11 +187,10 @@ export function IslandCard({ island, selected, dimmed, onSelect }: IslandCardPro
         <span
           className={cn(
             "rounded-md px-2 py-0.5 text-xs font-semibold transition-colors duration-300",
-            style.badgeBg,
-            style.badgeText,
+            statusBadge[island.status],
           )}
         >
-          {statusLabel[island.status]} {island.health}%
+          {statusLabel[island.status]} · {island.health}%
         </span>
       </div>
     </motion.button>

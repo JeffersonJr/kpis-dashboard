@@ -13,6 +13,16 @@ import {
 
 export type HealthStatus = "saudavel" | "atencao" | "critico";
 
+// Standardized tag thresholds:
+// Saudável (success)  → 90% – 100%
+// Atenção  (warning)  → 60% – 89%
+// Alerta   (critical) →  0% – 59%
+export function getHealthStatus(health: number): HealthStatus {
+  if (health >= 90) return "saudavel";
+  if (health >= 60) return "atencao";
+  return "critico";
+}
+
 export interface DetailMetric {
   label: string;
   value: string;
@@ -43,7 +53,7 @@ export const islands: Island[] = [
     unit: "imóveis ativos",
     trend: 24,
     health: 89,
-    status: "saudavel",
+    status: "atencao",
     insight: "Captação acima da meta mensal, com forte entrada de imóveis exclusivos.",
     spark: [980, 1040, 1110, 1180, 1250, 1340, 1432],
     metrics: [
@@ -87,7 +97,7 @@ export const islands: Island[] = [
     unit: "anúncios ativos",
     trend: 16,
     health: 82,
-    status: "saudavel",
+    status: "atencao",
     insight: "Boa cobertura nos portais, com destaque para imóveis premium.",
     spark: [248, 262, 271, 284, 295, 304, 312],
     metrics: [
@@ -108,7 +118,7 @@ export const islands: Island[] = [
     unit: "corretores ativos",
     trend: 5,
     health: 85,
-    status: "saudavel",
+    status: "atencao",
     insight: "Equipe engajada com produtividade equilibrada entre os corretores.",
     spark: [19, 20, 20, 21, 22, 22, 23],
     metrics: [
@@ -192,7 +202,7 @@ export const islands: Island[] = [
     unit: "NPS médio",
     trend: 5,
     health: 81,
-    status: "saudavel",
+    status: "atencao",
     insight: "Clientes satisfeitos com o atendimento, avaliações positivas crescendo.",
     spark: [8.1, 8.2, 8.3, 8.4, 8.5, 8.6, 8.7],
     metrics: [
@@ -213,7 +223,7 @@ export const islands: Island[] = [
     unit: "propostas em andamento",
     trend: 11,
     health: 88,
-    status: "saudavel",
+    status: "atencao",
     insight: "Pipeline saudável, com boa taxa de fechamento nas propostas recentes.",
     spark: [12, 13, 15, 16, 17, 18, 19],
     metrics: [
@@ -231,13 +241,13 @@ export const islands: Island[] = [
 export const statusLabel: Record<HealthStatus, string> = {
   saudavel: "Saudável",
   atencao: "Atenção",
-  critico: "Crítico",
+  critico: "Alerta",
 };
 
 export const overview = {
-  health: 87,
-  healthy: 7,
-  attention: 2,
+  health: 83,
+  healthy: 1,
+  attention: 8,
   critical: 0,
 };
 
@@ -266,10 +276,8 @@ export function getFilteredIslands(dateRange: string, unit: string, team: string
       }
     }
 
-    const newHealth = Math.min(100, Math.max(50, island.health + (seed - 5)));
-    let newStatus: HealthStatus = "saudavel";
-    if (newHealth < 75) newStatus = "critico";
-    else if (newHealth < 85) newStatus = "atencao";
+    const newHealth = Math.min(100, Math.max(30, island.health + (seed - 5)));
+    const newStatus: HealthStatus = getHealthStatus(newHealth);
 
     // Adjust trend slightly
     const newTrend = island.trend + (seed - 5);

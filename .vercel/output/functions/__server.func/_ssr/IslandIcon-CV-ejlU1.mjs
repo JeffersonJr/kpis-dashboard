@@ -1,7 +1,5 @@
 import "../_runtime.mjs";
 import { n as require_jsx_runtime, r as require_react } from "../_libs/react+tanstack__react-query.mjs";
-import { t as clsx } from "../_libs/clsx.mjs";
-import { t as twMerge } from "../_libs/tailwind-merge.mjs";
 require_react();
 var import_jsx_runtime = require_jsx_runtime();
 function IslandIcon({ id, className = "h-6 w-6", isHovered = false }) {
@@ -647,8 +645,5 @@ function IslandIcon({ id, className = "h-6 w-6", isHovered = false }) {
 		default: return null;
 	}
 }
-function cn(...inputs) {
-	return twMerge(clsx(inputs));
-}
 //#endregion
-export { cn as n, IslandIcon as t };
+export { IslandIcon as t };

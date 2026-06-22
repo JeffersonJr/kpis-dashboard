@@ -25,15 +25,15 @@ const TOUR_STEPS: TourStep[] = [
     position: "bottom",
   },
   {
-    targetSelector: ".grid-islands-container",
+    targetSelector: "#islands-grid-container",
     title: "🏝️ Ilhas Operacionais",
-    content: "Os cards representam cada setor da imobiliária. A cor e a porcentagem indicam a saúde atual.",
+    content: "Os cards representam cada setor da imobiliária. A cor e a porcentagem indicam a saúde atual. Clique em qualquer ilha para ver os detalhes.",
     position: "bottom",
   },
   {
-    targetSelector: ".grid-islands-container button:first-of-type",
+    targetSelector: "#islands-grid-container",
     title: "📊 Métricas Rápidas",
-    content: "Clique em qualquer ilha para abrir o Drawer de detalhes na direita. Clique nela novamente para fechar.",
+    content: "Clique em qualquer ilha para abrir o Drawer de detalhes na direita. Clique nela novamente para fechar. Experimente agora!",
     position: "right",
   },
   {

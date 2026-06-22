@@ -1,5 +1,10 @@
-import { M as ChartLine, P as Building2, S as FilePenLine, _ as Route, a as Users, b as Megaphone, n as Wallet, p as Share2, u as Star } from "../_libs/lucide-react.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/islands-CUzS4T4W.js
+import { K as Building2, M as FilePenLine, U as ChartLine, _ as Share2, a as Users, f as Star, k as Megaphone, n as Wallet, x as Route } from "../_libs/lucide-react.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/islands-DYLf90G_.js
+function getHealthStatus(health) {
+	if (health >= 90) return "saudavel";
+	if (health >= 60) return "atencao";
+	return "critico";
+}
 var islands = [
 	{
 		id: "captacao",
@@ -9,7 +14,7 @@ var islands = [
 		unit: "imóveis ativos",
 		trend: 24,
 		health: 89,
-		status: "saudavel",
+		status: "atencao",
 		insight: "Captação acima da meta mensal, com forte entrada de imóveis exclusivos.",
 		spark: [
 			980,
@@ -92,7 +97,7 @@ var islands = [
 		unit: "anúncios ativos",
 		trend: 16,
 		health: 82,
-		status: "saudavel",
+		status: "atencao",
 		insight: "Boa cobertura nos portais, com destaque para imóveis premium.",
 		spark: [
 			248,
@@ -129,7 +134,7 @@ var islands = [
 		unit: "corretores ativos",
 		trend: 5,
 		health: 85,
-		status: "saudavel",
+		status: "atencao",
 		insight: "Equipe engajada com produtividade equilibrada entre os corretores.",
 		spark: [
 			19,
@@ -284,7 +289,7 @@ var islands = [
 		unit: "NPS médio",
 		trend: 5,
 		health: 81,
-		status: "saudavel",
+		status: "atencao",
 		insight: "Clientes satisfeitos com o atendimento, avaliações positivas crescendo.",
 		spark: [
 			8.1,
@@ -322,7 +327,7 @@ var islands = [
 		unit: "propostas em andamento",
 		trend: 11,
 		health: 88,
-		status: "saudavel",
+		status: "atencao",
 		insight: "Pipeline saudável, com boa taxa de fechamento nas propostas recentes.",
 		spark: [
 			12,
@@ -355,12 +360,12 @@ var islands = [
 var statusLabel = {
 	saudavel: "Saudável",
 	atencao: "Atenção",
-	critico: "Crítico"
+	critico: "Alerta"
 };
 var overview = {
-	health: 87,
-	healthy: 7,
-	attention: 2,
+	health: 83,
+	healthy: 1,
+	attention: 8,
 	critical: 0
 };
 function getFilteredIslands(dateRange, unit, team) {
@@ -376,10 +381,8 @@ function getFilteredIslands(dateRange, unit, team) {
 			else if (island.id === "mercado") newValue = `+${Math.max(1, Math.round(valFloat * variation))}%`;
 			else newValue = Number(formatted).toLocaleString("pt-BR");
 		}
-		const newHealth = Math.min(100, Math.max(50, island.health + (seed - 5)));
-		let newStatus = "saudavel";
-		if (newHealth < 75) newStatus = "critico";
-		else if (newHealth < 85) newStatus = "atencao";
+		const newHealth = Math.min(100, Math.max(30, island.health + (seed - 5)));
+		const newStatus = getHealthStatus(newHealth);
 		const newTrend = island.trend + (seed - 5);
 		return {
 			...island,
