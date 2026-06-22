@@ -181,6 +181,14 @@
     -webkit-font-smoothing: antialiased;
   }
 
+  html {
+    transition: font-size 0.2s ease-in-out;
+  }
+
+  html.compact {
+    font-size: 14px; /* 87.5% scale for compact mode */
+  }
+
   h1, h2, h3, .font-display {
     font-family: var(--font-display);
     letter-spacing: -0.01em;

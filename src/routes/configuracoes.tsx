@@ -94,7 +94,9 @@ function ConfiguracoesPage() {
   const [notifications, setNotifications] = useState(true);
   const [emailAlerts, setEmailAlerts] = useState(false);
   const [soundAlerts, setSoundAlerts] = useState(true);
-  const [compactMode, setCompactMode] = useState(false);
+  const [compactMode, setCompactMode] = useState(() =>
+    document.documentElement.classList.contains("compact")
+  );
   const [autoRefresh, setAutoRefresh] = useState(true);
   const [language, setLanguage] = useState("pt-BR");
   const [theme, setTheme] = useState("ocean");
@@ -106,6 +108,16 @@ function ConfiguracoesPage() {
       document.documentElement.classList.add("dark");
     } else {
       document.documentElement.classList.remove("dark");
+    }
+  };
+
+  const handleCompactMode = () => {
+    const next = !compactMode;
+    setCompactMode(next);
+    if (next) {
+      document.documentElement.classList.add("compact");
+    } else {
+      document.documentElement.classList.remove("compact");
     }
   };
 
@@ -139,7 +151,7 @@ function ConfiguracoesPage() {
             <Toggle checked={darkMode} onChange={handleDarkMode} />
           </SettingRow>
           <SettingRow icon={Sliders} label="Modo Compacto" description="Reduz espaçamento para exibir mais informações" iconBg="bg-indigo-50 dark:bg-indigo-950/30" iconColor="text-indigo-600">
-            <Toggle checked={compactMode} onChange={() => setCompactMode((p) => !p)} />
+            <Toggle checked={compactMode} onChange={handleCompactMode} />
           </SettingRow>
           <SettingRow icon={Palette} label="Tema de Cores" description="Escolha a paleta de cores do sistema" iconBg="bg-purple-50 dark:bg-purple-950/30" iconColor="text-purple-600">
             <div className="flex gap-2">
