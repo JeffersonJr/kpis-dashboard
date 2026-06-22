@@ -1,0 +1,150 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Sora", ui-sans-serif, system-ui, sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --color-healthy: var(--healthy);
+  --color-healthy-soft: var(--healthy-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-critical: var(--critical);
+  --color-critical-soft: var(--critical-soft);
+
+  --color-ocean: var(--ocean);
+  --color-ocean-deep: var(--ocean-deep);
+}
+
+:root {
+  --radius: 1rem;
+
+  --background: oklch(0.985 0.006 220);
+  --foreground: oklch(0.27 0.03 245);
+
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.27 0.03 245);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.27 0.03 245);
+
+  --primary: oklch(0.56 0.11 232);
+  --primary-foreground: oklch(0.99 0.005 220);
+
+  --secondary: oklch(0.95 0.012 225);
+  --secondary-foreground: oklch(0.32 0.03 240);
+
+  --muted: oklch(0.955 0.01 225);
+  --muted-foreground: oklch(0.53 0.02 240);
+
+  --accent: oklch(0.93 0.025 220);
+  --accent-foreground: oklch(0.3 0.04 235);
+
+  --destructive: oklch(0.6 0.2 25);
+  --destructive-foreground: oklch(0.99 0.005 220);
+
+  --border: oklch(0.91 0.012 225);
+  --input: oklch(0.91 0.012 225);
+  --ring: oklch(0.56 0.11 232);
+
+  --healthy: oklch(0.64 0.14 158);
+  --healthy-soft: oklch(0.94 0.05 158);
+  --warning: oklch(0.74 0.13 78);
+  --warning-soft: oklch(0.95 0.06 90);
+  --critical: oklch(0.6 0.2 25);
+  --critical-soft: oklch(0.95 0.05 25);
+
+  --ocean: oklch(0.93 0.035 220);
+  --ocean-deep: oklch(0.86 0.05 222);
+
+  /* layered ocean backdrop, kept subtle */
+  --gradient-sea: radial-gradient(
+      120% 90% at 50% -10%,
+      oklch(0.97 0.03 215) 0%,
+      oklch(0.94 0.035 222) 45%,
+      oklch(0.91 0.045 226) 100%
+    );
+
+  --shadow-island: 0 18px 40px -22px oklch(0.45 0.08 235 / 0.55);
+  --shadow-float: 0 26px 60px -28px oklch(0.4 0.09 235 / 0.6);
+  --shadow-soft: 0 8px 24px -16px oklch(0.4 0.06 235 / 0.4);
+
+  --sidebar: oklch(0.985 0.006 220);
+  --sidebar-foreground: oklch(0.27 0.03 245);
+  --sidebar-primary: oklch(0.56 0.11 232);
+  --sidebar-primary-foreground: oklch(0.99 0.005 220);
+  --sidebar-accent: oklch(0.93 0.025 220);
+  --sidebar-accent-foreground: oklch(0.3 0.04 235);
+  --sidebar-border: oklch(0.91 0.012 225);
+  --sidebar-ring: oklch(0.56 0.11 232);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background: var(--gradient-sea);
+    background-attachment: fixed;
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer components {
+  /* Minimal island base: the soft "ground + waterline" beneath a card */
+  .island-base {
+    position: absolute;
+    left: 50%;
+    bottom: -14px;
+    width: 78%;
+    height: 26px;
+    transform: translateX(-50%);
+    border-radius: 999px;
+    background: radial-gradient(
+      60% 100% at 50% 0%,
+      oklch(0.84 0.05 222 / 0.9) 0%,
+      oklch(0.86 0.04 220 / 0.35) 60%,
+      transparent 100%
+    );
+    filter: blur(0.5px);
+    pointer-events: none;
+  }
+}

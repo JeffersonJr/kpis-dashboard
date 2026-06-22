@@ -1,0 +1,1534 @@
+import { o as __toESM } from "../_runtime.mjs";
+import { n as require_jsx_runtime, r as require_react } from "../_libs/react+tanstack__react-query.mjs";
+import { A as ChevronDown, C as Clock, E as CircleCheck, I as Bot, L as Bell, N as Calendar, O as CircleAlert, R as ArrowUpRight, T as CircleQuestionMark, V as ArrowDownRight, d as Sparkles, f as SlidersHorizontal, g as Search, h as Send, i as Volume2, j as Check, k as ChevronRight, l as Trash2, m as Settings, o as User, r as VolumeX, s as TriangleAlert, t as X, v as Mic, x as LogOut, y as MicOff, z as ArrowRight } from "../_libs/lucide-react.mjs";
+import { i as statusLabel, r as overview, t as getFilteredIslands } from "./islands-CUzS4T4W.mjs";
+import { u as Link } from "../_libs/@tanstack/react-router+[...].mjs";
+import { n as AnimatePresence, t as motion } from "../_libs/framer-motion.mjs";
+import { n as cn, t as IslandIcon } from "./utils-DF2kRRzT.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-IK6ZU4DR.js
+var import_react = /* @__PURE__ */ __toESM(require_react());
+var import_jsx_runtime = require_jsx_runtime();
+var statusDot = {
+	saudavel: "bg-healthy",
+	atencao: "bg-warning",
+	critico: "bg-critical"
+};
+var islandStyles = {
+	captacao: {
+		borderAccent: "bg-gradient-to-r from-amber-500 to-orange-500",
+		bgGlow: "radial-gradient(circle at 10% 20%, rgba(245, 158, 11, 0.05) 0%, transparent 70%)",
+		shadowColor: "rgba(245, 158, 11, 0.15)",
+		badgeBg: "bg-amber-100/80 dark:bg-amber-950/30",
+		badgeText: "text-amber-800 dark:text-amber-300",
+		iconBg: "bg-amber-50 dark:bg-amber-950/20"
+	},
+	redes: {
+		borderAccent: "bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500",
+		bgGlow: "radial-gradient(circle at 10% 20%, rgba(236, 72, 153, 0.05) 0%, transparent 70%)",
+		shadowColor: "rgba(236, 72, 153, 0.15)",
+		badgeBg: "bg-purple-100/80 dark:bg-purple-950/30",
+		badgeText: "text-purple-800 dark:text-purple-300",
+		iconBg: "bg-purple-50 dark:bg-purple-950/20"
+	},
+	anuncios: {
+		borderAccent: "bg-gradient-to-r from-purple-500 to-violet-600",
+		bgGlow: "radial-gradient(circle at 10% 20%, rgba(139, 92, 246, 0.05) 0%, transparent 70%)",
+		shadowColor: "rgba(139, 92, 246, 0.15)",
+		badgeBg: "bg-violet-100/80 dark:bg-violet-950/30",
+		badgeText: "text-violet-800 dark:text-violet-300",
+		iconBg: "bg-violet-50 dark:bg-violet-950/20"
+	},
+	pessoas: {
+		borderAccent: "bg-gradient-to-r from-teal-500 to-emerald-500",
+		bgGlow: "radial-gradient(circle at 10% 20%, rgba(13, 148, 136, 0.05) 0%, transparent 70%)",
+		shadowColor: "rgba(13, 148, 136, 0.15)",
+		badgeBg: "bg-teal-100/80 dark:bg-teal-950/30",
+		badgeText: "text-teal-800 dark:text-teal-300",
+		iconBg: "bg-teal-50 dark:bg-teal-950/20"
+	},
+	jornada: {
+		borderAccent: "bg-gradient-to-r from-cyan-500 to-blue-500",
+		bgGlow: "radial-gradient(circle at 10% 20%, rgba(6, 182, 212, 0.05) 0%, transparent 70%)",
+		shadowColor: "rgba(6, 182, 212, 0.15)",
+		badgeBg: "bg-cyan-100/80 dark:bg-cyan-950/30",
+		badgeText: "text-cyan-800 dark:text-cyan-300",
+		iconBg: "bg-cyan-50 dark:bg-cyan-950/20"
+	},
+	financeiro: {
+		borderAccent: "bg-gradient-to-r from-emerald-500 to-green-600",
+		bgGlow: "radial-gradient(circle at 10% 20%, rgba(16, 185, 129, 0.05) 0%, transparent 70%)",
+		shadowColor: "rgba(16, 185, 129, 0.15)",
+		badgeBg: "bg-emerald-100/80 dark:bg-emerald-950/30",
+		badgeText: "text-emerald-800 dark:text-emerald-300",
+		iconBg: "bg-emerald-50 dark:bg-emerald-950/20"
+	},
+	mercado: {
+		borderAccent: "bg-gradient-to-r from-indigo-500 to-blue-600",
+		bgGlow: "radial-gradient(circle at 10% 20%, rgba(99, 102, 241, 0.05) 0%, transparent 70%)",
+		shadowColor: "rgba(99, 102, 241, 0.15)",
+		badgeBg: "bg-indigo-100/80 dark:bg-indigo-950/30",
+		badgeText: "text-indigo-800 dark:text-indigo-300",
+		iconBg: "bg-indigo-50 dark:bg-indigo-950/20"
+	},
+	qualidade: {
+		borderAccent: "bg-gradient-to-r from-yellow-500 to-amber-500",
+		bgGlow: "radial-gradient(circle at 10% 20%, rgba(234, 179, 8, 0.05) 0%, transparent 70%)",
+		shadowColor: "rgba(234, 179, 8, 0.15)",
+		badgeBg: "bg-yellow-100/80 dark:bg-yellow-950/30",
+		badgeText: "text-yellow-800 dark:text-yellow-300",
+		iconBg: "bg-yellow-50 dark:bg-yellow-950/20"
+	},
+	contratos: {
+		borderAccent: "bg-gradient-to-r from-rose-500 to-red-500",
+		bgGlow: "radial-gradient(circle at 10% 20%, rgba(244, 63, 94, 0.05) 0%, transparent 70%)",
+		shadowColor: "rgba(244, 63, 94, 0.15)",
+		badgeBg: "bg-rose-100/80 dark:bg-rose-950/30",
+		badgeText: "text-rose-800 dark:text-rose-300",
+		iconBg: "bg-rose-50 dark:bg-rose-950/20"
+	}
+};
+function IslandCard({ island, selected, dimmed, onSelect }) {
+	const [isHovered, setIsHovered] = (0, import_react.useState)(false);
+	const positive = island.trend >= 0;
+	const style = islandStyles[island.id] || islandStyles.captacao;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.button, {
+		type: "button",
+		onClick: onSelect,
+		onMouseEnter: () => setIsHovered(true),
+		onMouseLeave: () => setIsHovered(false),
+		"aria-pressed": selected,
+		initial: false,
+		animate: {
+			y: selected ? -6 : 0,
+			opacity: dimmed ? .6 : 1,
+			scale: dimmed ? .985 : 1,
+			boxShadow: selected ? `0 20px 30px -10px ${style.shadowColor}` : "0 10px 20px -15px rgba(0,0,0,0.1)"
+		},
+		whileHover: {
+			y: -6,
+			boxShadow: `0 20px 30px -10px ${style.shadowColor}`
+		},
+		transition: {
+			type: "spring",
+			stiffness: 320,
+			damping: 26
+		},
+		style: { backgroundImage: style.bgGlow },
+		className: cn("group relative flex w-full flex-col rounded-2xl border bg-card p-5 text-left overflow-hidden", "transition-colors duration-300", selected ? "border-primary/60 ring-2 ring-primary/20" : "border-border hover:border-primary/30"),
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: cn("absolute top-0 left-0 right-0 h-1.5", style.borderAccent) }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				className: "island-base",
+				"aria-hidden": "true"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-start justify-between gap-3 w-full",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: cn("flex h-11 w-fit shrink-0 items-center justify-center rounded-xl p-2 transition-all duration-300", selected ? "bg-primary/10" : style.iconBg),
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(IslandIcon, {
+						id: island.id,
+						isHovered,
+						className: "h-6 w-6"
+					})
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+					className: cn("inline-flex items-center gap-1 rounded-full px-2 py-1 text-xs font-semibold transition-transform duration-300 group-hover:scale-105", positive ? "bg-healthy-soft text-healthy" : "bg-critical-soft text-critical"),
+					children: [
+						positive ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowUpRight, { className: "h-3 w-3" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowDownRight, { className: "h-3 w-3" }),
+						Math.abs(island.trend),
+						"%"
+					]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "mt-4 text-[10px] font-bold uppercase tracking-wider text-muted-foreground/80",
+				children: island.name
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "mt-1 font-display text-2xl font-bold leading-tight text-foreground transition-all duration-300 group-hover:translate-x-0.5",
+				children: island.value
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "text-xs text-muted-foreground",
+				children: island.unit
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "mt-4 flex items-center gap-2",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: cn("h-2.5 w-2.5 rounded-full animate-pulse", statusDot[island.status]) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+					className: cn("rounded-md px-2 py-0.5 text-xs font-semibold transition-colors duration-300", style.badgeBg, style.badgeText),
+					children: [
+						statusLabel[island.status],
+						" ",
+						island.health,
+						"%"
+					]
+				})]
+			})
+		]
+	});
+}
+function Sparkline({ data, className, stroke = "currentColor", width = 120, height = 36 }) {
+	if (data.length < 2) return null;
+	const min = Math.min(...data);
+	const range = Math.max(...data) - min || 1;
+	const stepX = width / (data.length - 1);
+	const points = data.map((v, i) => {
+		return [i * stepX, height - (v - min) / range * (height - 4) - 2];
+	});
+	const line = points.map(([x, y]) => `${x.toFixed(1)},${y.toFixed(1)}`).join(" ");
+	const area = `${line} ${width},${height} 0,${height}`;
+	const gradId = `spark-${Math.round(points[0][1] * 1e3)}-${data.length}`;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+		viewBox: `0 0 ${width} ${height}`,
+		className,
+		preserveAspectRatio: "none",
+		role: "img",
+		"aria-hidden": "true",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("defs", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("linearGradient", {
+				id: gradId,
+				x1: "0",
+				y1: "0",
+				x2: "0",
+				y2: "1",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+					offset: "0%",
+					stopColor: stroke,
+					stopOpacity: "0.22"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("stop", {
+					offset: "100%",
+					stopColor: stroke,
+					stopOpacity: "0"
+				})]
+			}) }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polygon", {
+				points: area,
+				fill: `url(#${gradId})`
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("polyline", {
+				points: line,
+				fill: "none",
+				stroke,
+				strokeWidth: "2",
+				strokeLinecap: "round",
+				strokeLinejoin: "round"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: points[points.length - 1][0],
+				cy: points[points.length - 1][1],
+				r: "2.6",
+				fill: stroke
+			})
+		]
+	});
+}
+var statusStyles = {
+	saudavel: {
+		dot: "bg-healthy",
+		text: "text-healthy",
+		soft: "bg-healthy-soft"
+	},
+	atencao: {
+		dot: "bg-warning",
+		text: "text-warning",
+		soft: "bg-warning-soft"
+	},
+	critico: {
+		dot: "bg-critical",
+		text: "text-critical",
+		soft: "bg-critical-soft"
+	}
+};
+var strokeByStatus = {
+	saudavel: "var(--color-healthy)",
+	atencao: "var(--color-warning)",
+	critico: "var(--color-critical)"
+};
+var islandBgs = {
+	captacao: "bg-amber-50 dark:bg-amber-950/20",
+	redes: "bg-purple-50 dark:bg-purple-950/20",
+	anuncios: "bg-violet-50 dark:bg-violet-950/20",
+	pessoas: "bg-teal-50 dark:bg-teal-950/20",
+	jornada: "bg-cyan-50 dark:bg-cyan-950/20",
+	financeiro: "bg-emerald-50 dark:bg-emerald-950/20",
+	mercado: "bg-indigo-50 dark:bg-indigo-950/20",
+	qualidade: "bg-yellow-50 dark:bg-yellow-950/20",
+	contratos: "bg-rose-50 dark:bg-rose-950/20"
+};
+function DetailPanel({ island, onClose }) {
+	if (!island) return null;
+	const s = statusStyles[island.status];
+	const iconBg = islandBgs[island.id] || "bg-secondary";
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(AnimatePresence, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
+		initial: { opacity: 0 },
+		animate: { opacity: 1 },
+		exit: { opacity: 0 },
+		onClick: onClose,
+		className: "fixed inset-0 z-40 bg-background/40 backdrop-blur-sm"
+	}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
+		initial: { x: "100%" },
+		animate: { x: 0 },
+		exit: { x: "100%" },
+		transition: {
+			type: "spring",
+			stiffness: 300,
+			damping: 30
+		},
+		className: "fixed bottom-0 right-0 top-0 z-50 flex h-full w-full max-w-md flex-col border-l border-border bg-card p-6 shadow-[var(--shadow-float)] overflow-y-auto",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-start justify-between",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center gap-3",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: cn("flex h-11 w-fit items-center justify-center rounded-xl p-2", iconBg),
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(IslandIcon, {
+							id: island.id,
+							className: "h-6 w-6"
+						})
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-[10px] font-bold uppercase tracking-wider text-primary",
+						children: "Ilha selecionada"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+						className: "font-display text-base font-bold leading-tight text-foreground",
+						children: island.name
+					})] })]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+					type: "button",
+					onClick: onClose,
+					"aria-label": "Fechar detalhes",
+					className: "rounded-lg p-1.5 text-muted-foreground transition-colors hover:bg-secondary hover:text-foreground",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-4 w-4" })
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "mt-6 flex items-end justify-between gap-4",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "font-display text-3xl font-bold leading-none text-foreground",
+					children: island.value
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "mt-1 text-xs text-muted-foreground",
+					children: island.unit
+				})] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkline, {
+					data: island.spark,
+					stroke: strokeByStatus[island.status],
+					className: "h-10 w-28 shrink-0"
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "mt-4 flex flex-wrap items-center gap-2",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+					className: cn("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold", s.soft, s.text),
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: cn("h-2 w-2 rounded-full", s.dot) }),
+						statusLabel[island.status],
+						" · ",
+						island.health,
+						"%"
+					]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+					className: cn("inline-flex items-center gap-1 text-xs font-semibold", island.trend >= 0 ? "text-healthy" : "text-critical"),
+					children: [
+						island.trend >= 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowUpRight, { className: "h-3.5 w-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowDownRight, { className: "h-3.5 w-3.5" }),
+						Math.abs(island.trend),
+						"% vs mês anterior"
+					]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+				className: "mt-5 rounded-xl bg-secondary/80 p-3.5 text-xs leading-relaxed text-muted-foreground",
+				children: [
+					"💡 ",
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: "Insight:" }),
+					" ",
+					island.insight
+				]
+			}),
+			island.warnings && island.warnings.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "mt-4 rounded-xl bg-red-500/5 border border-red-500/10 p-3.5 space-y-2",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+					className: "text-[10px] font-bold uppercase tracking-wider text-red-600 dark:text-red-400 flex items-center gap-1.5",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleAlert, { className: "h-4 w-4" }), " Pontos não saudáveis"]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+					className: "space-y-1.5",
+					children: island.warnings.map((w, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+						className: "text-xs text-foreground/90 font-medium leading-relaxed pl-1 flex items-start gap-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "text-red-500 mt-1",
+							children: "•"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: w })]
+					}, idx))
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "mt-6 space-y-2 flex-1",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-[10px] font-bold uppercase tracking-wider text-muted-foreground/80",
+					children: "Indicadores principais"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "divide-y divide-border",
+					children: island.metrics.map((m) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center justify-between py-2.5",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "text-sm text-muted-foreground",
+							children: m.label
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "flex items-center gap-2",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-sm font-bold text-foreground",
+								children: m.value
+							}), m.trend !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+								className: cn("inline-flex items-center gap-0.5 text-xs font-semibold", m.trend >= 0 ? "text-healthy" : "text-critical"),
+								children: [
+									m.trend >= 0 ? "+" : "",
+									m.trend,
+									"%"
+								]
+							})]
+						})]
+					}, m.label))
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "mt-auto pt-6 border-t border-border/80",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
+					to: "/ilha/$id",
+					params: { id: island.id },
+					onClick: onClose,
+					className: "flex w-full items-center justify-center gap-2 rounded-xl bg-primary py-3 text-sm font-bold text-primary-foreground transition-transform hover:scale-[1.02] active:scale-95 shadow-[var(--shadow-soft)]",
+					children: ["Ver Detalhes Avançados", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "h-4 w-4" })]
+				})
+			})
+		]
+	})] });
+}
+function HealthRing({ value, size = 132, stroke = 12 }) {
+	const radius = (size - stroke) / 2;
+	const circumference = 2 * Math.PI * radius;
+	const offset = circumference - value / 100 * circumference;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "relative inline-flex items-center justify-center",
+		style: {
+			width: size,
+			height: size
+		},
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("svg", {
+			width: size,
+			height: size,
+			className: "-rotate-90",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: size / 2,
+				cy: size / 2,
+				r: radius,
+				fill: "none",
+				stroke: "var(--color-muted)",
+				strokeWidth: stroke
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("circle", {
+				cx: size / 2,
+				cy: size / 2,
+				r: radius,
+				fill: "none",
+				stroke: "var(--color-healthy)",
+				strokeWidth: stroke,
+				strokeLinecap: "round",
+				strokeDasharray: circumference,
+				strokeDashoffset: offset,
+				style: { transition: "stroke-dashoffset 0.9s cubic-bezier(0.22,1,0.36,1)" }
+			})]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "absolute inset-0 flex flex-col items-center justify-center",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+				className: "font-display text-3xl font-bold leading-none text-foreground",
+				children: [value, /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "text-base font-semibold text-muted-foreground",
+					children: "%"
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				className: "mt-1 text-[11px] text-muted-foreground",
+				children: "saúde geral"
+			})]
+		})]
+	});
+}
+function AlbertModal({ isOpen, onClose }) {
+	const [messages, setMessages] = (0, import_react.useState)([{
+		sender: "albert",
+		text: "Olá, Johan! Sou o Albert, a I.A. de gestão da sua operação. Como posso te ajudar hoje? (Você pode digitar ou clicar no microfone para falar comigo).",
+		timestamp: /* @__PURE__ */ new Date()
+	}]);
+	const [inputText, setInputText] = (0, import_react.useState)("");
+	const [isAudioMode, setIsAudioMode] = (0, import_react.useState)(false);
+	const [isSpeaking, setIsSpeaking] = (0, import_react.useState)(false);
+	const [soundEnabled, setSoundEnabled] = (0, import_react.useState)(true);
+	const messagesEndRef = (0, import_react.useRef)(null);
+	const canvasRef = (0, import_react.useRef)(null);
+	const waveAnimationRef = (0, import_react.useRef)(null);
+	(0, import_react.useEffect)(() => {
+		messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
+	}, [messages, isAudioMode]);
+	(0, import_react.useEffect)(() => {
+		if (!isAudioMode) {
+			if (waveAnimationRef.current) cancelAnimationFrame(waveAnimationRef.current);
+			return;
+		}
+		const canvas = canvasRef.current;
+		if (!canvas) return;
+		const ctx = canvas.getContext("2d");
+		if (!ctx) return;
+		let phase = 0;
+		const render = () => {
+			ctx.clearRect(0, 0, canvas.width, canvas.height);
+			ctx.strokeStyle = "rgba(86, 163, 255, 0.8)";
+			ctx.lineWidth = 3;
+			ctx.lineCap = "round";
+			ctx.beginPath();
+			for (let x = 0; x < canvas.width; x++) {
+				const y = canvas.height / 2 + Math.sin(x * .05 + phase) * 15 * Math.sin(x * .01) * (isSpeaking ? 1.5 : .2);
+				if (x === 0) ctx.moveTo(x, y);
+				else ctx.lineTo(x, y);
+			}
+			ctx.stroke();
+			phase += isSpeaking ? .15 : .03;
+			waveAnimationRef.current = requestAnimationFrame(render);
+		};
+		render();
+		return () => {
+			if (waveAnimationRef.current) cancelAnimationFrame(waveAnimationRef.current);
+		};
+	}, [isAudioMode, isSpeaking]);
+	const speakText = (text) => {
+		if (!soundEnabled) return;
+		window.speechSynthesis.cancel();
+		const utterance = new SpeechSynthesisUtterance(text);
+		utterance.lang = "pt-BR";
+		utterance.onstart = () => setIsSpeaking(true);
+		utterance.onend = () => setIsSpeaking(false);
+		utterance.onerror = () => setIsSpeaking(false);
+		window.speechSynthesis.speak(utterance);
+	};
+	const getAlbertResponse = (input) => {
+		const cleanInput = input.toLowerCase();
+		if (cleanInput.includes("saude") || cleanInput.includes("saúde") || cleanInput.includes("como está") || cleanInput.includes("como esta")) return "Nossa operação está saudável hoje com 87% de eficiência. O ponto forte é a Captação (89%) e o Financeiro (92%). No entanto, precisamos focar na Jornada do Cliente, que está com apenas 74% de saúde devido a leads pendentes há mais de 6 horas.";
+		if (cleanInput.includes("alerta") || cleanInput.includes("problema") || cleanInput.includes("atencao") || cleanInput.includes("atenção")) return "Temos 3 alertas importantes hoje: 1) 12 imóveis sem fotos profissionais na captação; 2) 8 leads sem próximo passo na jornada há 6h; 3) Ritmo de crescimento de redes sociais desacelerou 8% este mês.";
+		if (cleanInput.includes("financeiro") || cleanInput.includes("receita") || cleanInput.includes("dinheiro") || cleanInput.includes("comissao") || cleanInput.includes("comissão")) return "O Financeiro vai muito bem! A receita projetada é de R$ 4,8M (alta de 23% vs mês anterior), com ticket médio de R$ 1,48M. Contudo, há 2 faturas de comissão em atraso há mais de 15 dias.";
+		if (cleanInput.includes("jornada") || cleanInput.includes("atendimento") || cleanInput.includes("lead")) return "A Jornada do Cliente está em atenção (74%). Temos 287 leads em atendimento. O gargalo principal é o tempo médio de primeira resposta que subiu para 6 horas, com 8 leads aguardando há mais de 6h.";
+		if (cleanInput.includes("equipe") || cleanInput.includes("pessoas") || cleanInput.includes("corretor")) return "Temos 23 corretores ativos. A produtividade está excelente com 4,2 deals por corretor e índice de satisfação interna de 8,9. Contudo, temos 2 novos corretores integrando a equipe sem um mentor definido.";
+		return "Johan, analisei os dados da nossa imobiliária e a equipe está com boa performance no geral. Para diagnósticos mais precisos, você pode acessar a página de Diagnóstico Completo ou selecionar alguma Ilha específica no painel principal.";
+	};
+	const handleSendText = (textToSend) => {
+		if (!textToSend.trim()) return;
+		const userMsg = {
+			sender: "user",
+			text: textToSend,
+			timestamp: /* @__PURE__ */ new Date()
+		};
+		setMessages((prev) => [...prev, userMsg]);
+		setInputText("");
+		setIsSpeaking(true);
+		setTimeout(() => {
+			const reply = getAlbertResponse(textToSend);
+			setMessages((prev) => [...prev, {
+				sender: "albert",
+				text: reply,
+				timestamp: /* @__PURE__ */ new Date()
+			}]);
+			speakText(reply);
+		}, 800);
+	};
+	const handleVoiceButtonClick = () => {
+		if (isAudioMode) {
+			setIsAudioMode(false);
+			window.speechSynthesis.cancel();
+			setIsSpeaking(false);
+		} else {
+			setIsAudioMode(true);
+			speakText("Modo de voz ativado. Como posso ajudar você, Johan?");
+			setTimeout(() => {
+				if (isAudioMode) {
+					const mockUserAudioQuestion = "Como está a saúde da imobiliária?";
+					setMessages((prev) => [...prev, {
+						sender: "user",
+						text: `🎙️ "${mockUserAudioQuestion}"`,
+						timestamp: /* @__PURE__ */ new Date()
+					}]);
+					setTimeout(() => {
+						const reply = getAlbertResponse(mockUserAudioQuestion);
+						setMessages((prev) => [...prev, {
+							sender: "albert",
+							text: reply,
+							timestamp: /* @__PURE__ */ new Date()
+						}]);
+						speakText(reply);
+					}, 1e3);
+				}
+			}, 4e3);
+		}
+	};
+	if (!isOpen) return null;
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AnimatePresence, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		className: "fixed inset-0 z-50 flex items-center justify-center bg-background/60 p-4 backdrop-blur-md",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
+			initial: {
+				opacity: 0,
+				scale: .95,
+				y: 15
+			},
+			animate: {
+				opacity: 1,
+				scale: 1,
+				y: 0
+			},
+			exit: {
+				opacity: 0,
+				scale: .95,
+				y: 15
+			},
+			transition: {
+				type: "spring",
+				stiffness: 350,
+				damping: 28
+			},
+			className: "relative flex h-[580px] w-full max-w-lg flex-col overflow-hidden rounded-3xl border border-border bg-card shadow-[var(--shadow-float)]",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex items-center justify-between border-b border-border/80 px-6 py-4",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-3",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[oklch(0.46_0.13_250)] text-primary-foreground",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bot, { className: "h-5 w-5" })
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+							className: "font-display font-bold text-foreground",
+							children: "Conversar com Albert"
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-muted-foreground",
+							children: "Assistente de Gestão Inteligente"
+						})] })]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-center gap-2",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							onClick: () => setSoundEnabled(!soundEnabled),
+							className: "rounded-lg p-1.5 text-muted-foreground hover:bg-secondary hover:text-foreground",
+							title: soundEnabled ? "Mutar resposta por voz" : "Ativar resposta por voz",
+							children: soundEnabled ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Volume2, { className: "h-4 w-4" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VolumeX, { className: "h-4 w-4" })
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							onClick: onClose,
+							className: "rounded-lg p-1.5 text-muted-foreground hover:bg-secondary hover:text-foreground",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-4 w-4" })
+						})]
+					})]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "flex-1 overflow-y-auto px-6 py-4 space-y-4",
+					children: [messages.map((m, idx) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						className: `flex w-full ${m.sender === "user" ? "justify-end" : "justify-start"}`,
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: `max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${m.sender === "user" ? "bg-primary text-primary-foreground rounded-tr-none" : "bg-secondary text-foreground rounded-tl-none border border-border/50"}`,
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: m.text }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: `block mt-1 text-[9px] text-right ${m.sender === "user" ? "text-primary-foreground/75" : "text-muted-foreground"}`,
+								children: m.timestamp.toLocaleTimeString([], {
+									hour: "2-digit",
+									minute: "2-digit"
+								})
+							})]
+						})
+					}, idx)), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { ref: messagesEndRef })]
+				}),
+				isAudioMode && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "absolute inset-x-0 bottom-24 top-16 z-10 flex flex-col items-center justify-center bg-card/95 backdrop-blur-sm",
+					children: [
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "relative mb-6",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "absolute inset-0 rounded-full bg-primary/20 animate-ping" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "relative flex h-20 w-20 items-center justify-center rounded-full bg-gradient-to-br from-primary to-[oklch(0.46_0.13_250)] text-primary-foreground",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bot, { className: "h-10 w-10 animate-bounce" })
+							})]
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "font-display font-semibold text-foreground",
+							children: isSpeaking ? "Albert falando..." : "Albert ouvindo você..."
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-xs text-muted-foreground px-8 text-center mt-2",
+							children: "\"Como está o financeiro?\" ou \"Me dê um resumo dos alertas de hoje.\""
+						}),
+						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("canvas", {
+							ref: canvasRef,
+							width: 300,
+							height: 80,
+							className: "mt-6 w-[300px] h-[80px]"
+						})
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "border-t border-border/80 bg-background/50 px-6 py-4",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+						onSubmit: (e) => {
+							e.preventDefault();
+							handleSendText(inputText);
+						},
+						className: "flex items-center gap-3",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "button",
+								onClick: handleVoiceButtonClick,
+								className: `flex h-11 w-11 items-center justify-center rounded-xl border transition-colors ${isAudioMode ? "bg-critical border-critical text-primary-foreground hover:bg-critical/90" : "bg-card border-border text-muted-foreground hover:border-primary/50 hover:text-primary"}`,
+								title: isAudioMode ? "Desativar Modo de Voz" : "Conversar por Voz",
+								children: isAudioMode ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MicOff, { className: "h-5 w-5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Mic, { className: "h-5 w-5" })
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+								type: "text",
+								placeholder: isAudioMode ? "Modo de voz ativo..." : "Pergunte algo sobre a operação...",
+								disabled: isAudioMode,
+								value: inputText,
+								onChange: (e) => setInputText(e.target.value),
+								className: "flex-1 rounded-xl border border-border bg-card px-4 py-2.5 text-sm text-foreground placeholder-muted-foreground outline-none transition-colors focus:border-primary/50"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								type: "submit",
+								disabled: isAudioMode || !inputText.trim(),
+								className: "flex h-11 w-11 items-center justify-center rounded-xl bg-primary text-primary-foreground transition-all hover:scale-105 disabled:opacity-50 disabled:hover:scale-100",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Send, { className: "h-5 w-5" })
+							})
+						]
+					})
+				})
+			]
+		})
+	}) });
+}
+function FilterDropdown({ label, icon, options, selected, onChange }) {
+	const [isOpen, setIsOpen] = (0, import_react.useState)(false);
+	const dropdownRef = (0, import_react.useRef)(null);
+	(0, import_react.useEffect)(() => {
+		function handleClickOutside(event) {
+			if (dropdownRef.current && !dropdownRef.current.contains(event.target)) setIsOpen(false);
+		}
+		document.addEventListener("mousedown", handleClickOutside);
+		return () => document.removeEventListener("mousedown", handleClickOutside);
+	}, []);
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		ref: dropdownRef,
+		className: "relative z-20",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+			onClick: () => setIsOpen(!isOpen),
+			className: cn("inline-flex items-center gap-2 rounded-xl border bg-card px-3 py-2 text-sm text-foreground transition-all", "hover:border-primary/50 hover:bg-secondary/40 shadow-[var(--shadow-soft)]", isOpen ? "border-primary/60 ring-2 ring-primary/10" : "border-border"),
+			children: [
+				icon && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "text-primary",
+					children: icon
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "font-medium",
+					children: selected || label
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: cn("h-4 w-4 text-muted-foreground transition-transform", isOpen && "rotate-180") })
+			]
+		}), isOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			className: "absolute left-0 mt-1.5 w-52 rounded-xl border border-border bg-card p-1 shadow-[var(--shadow-float)] animate-in fade-in slide-in-from-top-1 duration-150",
+			children: options.map((option) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+				onClick: () => {
+					onChange(option);
+					setIsOpen(false);
+				},
+				className: cn("flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors", option === selected ? "bg-primary/10 text-primary font-semibold" : "text-muted-foreground hover:bg-secondary hover:text-foreground"),
+				children: [option, option === selected && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Check, { className: "h-4 w-4" })]
+			}, option))
+		})]
+	});
+}
+var TOUR_STEPS = [
+	{
+		targetSelector: null,
+		title: "Bem-vindo ao Cérebro do CRM! 🧠",
+		content: "Olá, Johan! Sou o Albert, a inteligência artificial da sua imobiliária. Estou aqui para te guiar pelos painéis e mostrar como monitorar a saúde da sua operação em tempo real. Vamos começar?",
+		position: "bottom",
+		isWelcome: true
+	},
+	{
+		targetSelector: "#filter-bar-container",
+		title: "🎯 Filtros de Operação",
+		content: "Aqui você filtra a data, unidade ou equipe. Veja o dashboard inteiro se adaptar dinamicamente!",
+		position: "bottom"
+	},
+	{
+		targetSelector: ".grid-islands-container",
+		title: "🏝️ Ilhas Operacionais",
+		content: "Os cards representam cada setor da imobiliária. A cor e a porcentagem indicam a saúde atual.",
+		position: "bottom"
+	},
+	{
+		targetSelector: ".grid-islands-container button:first-of-type",
+		title: "📊 Métricas Rápidas",
+		content: "Clique em qualquer ilha para abrir o Drawer de detalhes na direita. Clique nela novamente para fechar.",
+		position: "right"
+	},
+	{
+		targetSelector: "#albert-search-button",
+		title: "🤖 Pergunte ao Albert",
+		content: "Nossa I.A. responde por texto ou por voz (clicando no microfone). Você também pode abrir usando Cmd+K.",
+		position: "bottom"
+	},
+	{
+		targetSelector: "#notifications-bell-button",
+		title: "🔔 Alertas Ativos",
+		content: "Fique de olho nas notificações geradas por Albert para saber quais pendências resolver hoje.",
+		position: "bottom"
+	},
+	{
+		targetSelector: "#user-profile-button",
+		title: "👤 Menu do Usuário",
+		content: "Aqui você altera para o Modo Escuro e pode reiniciar este Tour de Integração sempre que quiser.",
+		position: "bottom"
+	}
+];
+function TourGuide({ isActive, onClose }) {
+	const [currentStep, setCurrentStep] = (0, import_react.useState)(0);
+	const [highlightStyle, setHighlightStyle] = (0, import_react.useState)({});
+	(0, import_react.useEffect)(() => {
+		if (!isActive) return;
+		const step = TOUR_STEPS[currentStep];
+		if (!step || !step.targetSelector) {
+			setHighlightStyle({ display: "none" });
+			return;
+		}
+		const updateHighlight = () => {
+			const element = document.querySelector(step.targetSelector);
+			if (element) {
+				const rect = element.getBoundingClientRect();
+				setHighlightStyle({
+					top: `${rect.top + window.scrollY - 8}px`,
+					left: `${rect.left + window.scrollX - 8}px`,
+					width: `${rect.width + 16}px`,
+					height: `${rect.height + 16}px`,
+					position: "absolute",
+					borderRadius: "16px",
+					boxShadow: "0 0 0 9999px rgba(0, 0, 0, 0.65)",
+					zIndex: 40,
+					transition: "all 0.3s ease",
+					pointerEvents: "none"
+				});
+				element.scrollIntoView({
+					behavior: "smooth",
+					block: "center"
+				});
+			} else setHighlightStyle({ display: "none" });
+		};
+		const timer = setTimeout(updateHighlight, 300);
+		window.addEventListener("resize", updateHighlight);
+		return () => {
+			clearTimeout(timer);
+			window.removeEventListener("resize", updateHighlight);
+		};
+	}, [currentStep, isActive]);
+	if (!isActive) return null;
+	const step = TOUR_STEPS[currentStep];
+	const handleNext = () => {
+		if (currentStep < TOUR_STEPS.length - 1) setCurrentStep(currentStep + 1);
+		else setCurrentStep(TOUR_STEPS.length);
+	};
+	const handlePrev = () => {
+		if (currentStep > 0) setCurrentStep(currentStep - 1);
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "fixed inset-0 z-40 overflow-y-auto pointer-events-auto",
+		children: [
+			currentStep > 0 && currentStep < TOUR_STEPS.length && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: highlightStyle }),
+			currentStep === 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute inset-0 bg-gradient-to-br from-background/95 via-background/90 to-primary/10" }),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "relative z-50 flex min-h-screen items-center justify-center p-4",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AnimatePresence, {
+					mode: "wait",
+					children: currentStep < TOUR_STEPS.length ? step.isWelcome ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
+						initial: {
+							opacity: 0,
+							scale: .93,
+							y: 24
+						},
+						animate: {
+							opacity: 1,
+							scale: 1,
+							y: 0
+						},
+						exit: {
+							opacity: 0,
+							scale: .93,
+							y: -12
+						},
+						transition: {
+							type: "spring",
+							stiffness: 280,
+							damping: 26
+						},
+						className: "relative w-full max-w-md rounded-3xl border border-border bg-card p-8 text-center shadow-[var(--shadow-float)]",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								onClick: onClose,
+								className: "absolute top-4 right-4 rounded-lg p-1 text-muted-foreground hover:bg-secondary hover:text-foreground",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-4 w-4" })
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "flex justify-center mb-5",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "relative",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "absolute -inset-3 rounded-full bg-primary/10 animate-ping opacity-50" }),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "relative flex h-20 w-20 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-[oklch(0.46_0.13_250)] text-primary-foreground shadow-[0_8px_32px_-8px_rgba(86,130,255,0.5)]",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bot, { className: "h-10 w-10" })
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											className: "absolute -bottom-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-healthy border-2 border-card",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sparkles, { className: "h-3 w-3 text-white" })
+										})
+									]
+								})
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+								className: "font-display text-2xl font-extrabold tracking-tight text-foreground",
+								children: step.title
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-3 text-sm leading-relaxed text-muted-foreground",
+								children: step.content
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "mt-6 flex justify-center gap-1.5",
+								children: TOUR_STEPS.map((_, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `h-1.5 rounded-full transition-all duration-300 ${i === currentStep ? "w-5 bg-primary" : "w-1.5 bg-border"}` }, i))
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "mt-6 flex flex-col gap-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									onClick: handleNext,
+									className: "w-full rounded-xl bg-primary py-3 text-sm font-bold text-primary-foreground hover:bg-primary/90 transition-transform hover:scale-[1.02] active:scale-95",
+									children: "Começar o Tour →"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									onClick: onClose,
+									className: "w-full rounded-xl py-2 text-xs font-semibold text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors",
+									children: "Já conheço o sistema, pular"
+								})]
+							})
+						]
+					}, "welcome") : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
+						initial: {
+							opacity: 0,
+							scale: .95,
+							y: 10
+						},
+						animate: {
+							opacity: 1,
+							scale: 1,
+							y: 0
+						},
+						exit: {
+							opacity: 0,
+							scale: .95,
+							y: 10
+						},
+						className: "w-full max-w-sm rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-float)]",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-start justify-between",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "text-[10px] font-bold uppercase tracking-wider text-primary",
+									children: [
+										"Passo ",
+										currentStep,
+										" de ",
+										TOUR_STEPS.length - 1
+									]
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									onClick: onClose,
+									className: "rounded-lg p-1 text-muted-foreground hover:bg-secondary hover:text-foreground",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(X, { className: "h-4 w-4" })
+								})]
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "mt-2 flex gap-1",
+								children: TOUR_STEPS.slice(1).map((_, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `h-1 flex-1 rounded-full transition-all duration-300 ${i < currentStep ? "bg-primary" : "bg-border"}` }, i))
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
+								className: "mt-3 font-display text-base font-bold text-foreground",
+								children: step.title
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-2 text-xs leading-relaxed text-muted-foreground",
+								children: step.content
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "mt-5 flex items-center justify-between",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+									onClick: handlePrev,
+									disabled: currentStep === 0,
+									className: "text-xs font-semibold text-muted-foreground hover:text-foreground disabled:opacity-30 disabled:pointer-events-none",
+									children: "Voltar"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex gap-1.5",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+										onClick: onClose,
+										className: "rounded-lg px-3 py-1.5 text-xs font-semibold text-muted-foreground hover:bg-secondary hover:text-foreground",
+										children: "Pular Tour"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+										onClick: handleNext,
+										className: "inline-flex items-center gap-1 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground hover:bg-primary/95 transition-transform active:scale-95",
+										children: ["Próximo", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronRight, { className: "h-3.5 w-3.5" })]
+									})]
+								})]
+							})
+						]
+					}, currentStep) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(motion.div, {
+						initial: {
+							opacity: 0,
+							scale: .95
+						},
+						animate: {
+							opacity: 1,
+							scale: 1
+						},
+						className: "w-full max-w-sm rounded-2xl border border-border bg-card p-6 text-center shadow-[var(--shadow-float)]",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "flex justify-center",
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+									className: "rounded-full bg-healthy-soft p-3 text-healthy",
+									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleCheck, { className: "h-10 w-10 animate-bounce" })
+								})
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
+								className: "mt-4 font-display text-lg font-bold text-foreground",
+								children: "Parabéns, Johan! 🎉"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "mt-2 text-xs leading-relaxed text-muted-foreground",
+								children: "Você concluiu o tour do Cérebro do CRM. Agora você sabe como monitorar a saúde da sua imobiliária e resolver alertas com a ajuda de Albert."
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+								onClick: onClose,
+								className: "mt-5 w-full rounded-xl bg-primary py-2.5 text-sm font-semibold text-primary-foreground hover:bg-primary/90 transition-transform active:scale-95",
+								children: "Começar a usar"
+							})
+						]
+					}, "congrats")
+				})
+			})
+		]
+	});
+}
+var initialAlerts = [
+	{
+		id: 1,
+		type: "warning",
+		tone: "text-warning",
+		bg: "bg-warning-soft",
+		text: "12 imóveis sem fotos profissionais"
+	},
+	{
+		id: 2,
+		type: "critical",
+		tone: "text-critical",
+		bg: "bg-critical-soft",
+		text: "8 leads sem próximo passo há 6h"
+	},
+	{
+		id: 3,
+		type: "success",
+		tone: "text-healthy",
+		bg: "bg-healthy-soft",
+		text: "Campanha do Instagram com excelente resultado"
+	}
+];
+function Dashboard() {
+	const [selectedId, setSelectedId] = (0, import_react.useState)(null);
+	const [isAlbertOpen, setIsAlbertOpen] = (0, import_react.useState)(false);
+	const [isTourActive, setIsTourActive] = (0, import_react.useState)(false);
+	const [dateRange, setDateRange] = (0, import_react.useState)("01 – 31 Mai, 2025");
+	const [unit, setUnit] = (0, import_react.useState)("Todas as unidades");
+	const [team, setTeam] = (0, import_react.useState)("Todas as equipes");
+	const [isNotificationsOpen, setIsNotificationsOpen] = (0, import_react.useState)(false);
+	const [isProfileOpen, setIsProfileOpen] = (0, import_react.useState)(false);
+	const [alertsList, setAlertsList] = (0, import_react.useState)(initialAlerts);
+	(0, import_react.useEffect)(() => {
+		if (!localStorage.getItem("crm_tour_completed")) setIsTourActive(true);
+	}, []);
+	(0, import_react.useEffect)(() => {
+		function handleKeyDown(e) {
+			if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+				e.preventDefault();
+				setIsAlbertOpen((prev) => !prev);
+			}
+			if (e.key === "Escape") {
+				setIsAlbertOpen(false);
+				setIsNotificationsOpen(false);
+				setIsProfileOpen(false);
+				setSelectedId(null);
+				setIsTourActive(false);
+			}
+			if (!isAlbertOpen && !isTourActive && e.key >= "1" && e.key <= "9") {
+				const targetIsland = filteredIslands[parseInt(e.key) - 1];
+				if (targetIsland) setSelectedId((cur) => cur === targetIsland.id ? null : targetIsland.id);
+			}
+		}
+		window.addEventListener("keydown", handleKeyDown);
+		return () => window.removeEventListener("keydown", handleKeyDown);
+	}, [isAlbertOpen, isTourActive]);
+	const filteredIslands = (0, import_react.useMemo)(() => getFilteredIslands(dateRange, unit, team), [
+		dateRange,
+		unit,
+		team
+	]);
+	const selected = (0, import_react.useMemo)(() => filteredIslands.find((i) => i.id === selectedId) ?? null, [selectedId, filteredIslands]);
+	const handleClearAlert = (id, e) => {
+		e.stopPropagation();
+		setAlertsList((prev) => prev.filter((a) => a.id !== id));
+	};
+	const handleCloseTour = () => {
+		setIsTourActive(false);
+		localStorage.setItem("crm_tour_completed", "true");
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "min-h-screen",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Header, {
+				onOpenAlbert: () => setIsAlbertOpen(true),
+				isNotificationsOpen,
+				setIsNotificationsOpen,
+				isProfileOpen,
+				setIsProfileOpen,
+				alertsList,
+				onClearAlert: handleClearAlert,
+				onStartTour: () => setIsTourActive(true)
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
+				className: "mx-auto max-w-7xl px-4 pb-16 sm:px-6",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FilterBar, {
+					dateRange,
+					setDateRange,
+					unit,
+					setUnit,
+					team,
+					setTeam
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "grid grid-cols-1 gap-6 lg:grid-cols-[1fr_340px]",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "space-y-6",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlbertHero, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+							"aria-label": "Indicadores por ilha",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "mb-3 flex items-center justify-between",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+									className: "font-display text-sm font-semibold text-foreground",
+									children: "Ilhas da operação"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex items-center gap-3",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "hidden md:inline text-[11px] text-muted-foreground bg-secondary px-2 py-0.5 rounded-md font-mono",
+										children: "Atalho: Teclas 1-9"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs text-muted-foreground",
+										children: "Toque em uma ilha para ver seus indicadores"
+									})]
+								})]
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "grid grid-cols-1 gap-x-5 gap-y-8 sm:grid-cols-2 xl:grid-cols-3 grid-islands-container",
+								children: filteredIslands.map((island) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(IslandCard, {
+									island,
+									selected: selected?.id === island.id,
+									dimmed: selected !== null && selected.id !== island.id,
+									onSelect: () => setSelectedId((cur) => cur === island.id ? null : island.id)
+								}, island.id))
+							})]
+						})]
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("aside", {
+						className: "space-y-6 lg:sticky lg:top-24 lg:self-start",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ResumoGeral, {}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Alertas, {
+							alerts: alertsList,
+							onClear: handleClearAlert
+						})]
+					})]
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DetailPanel, {
+				island: selected,
+				onClose: () => setSelectedId(null)
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(AlbertModal, {
+				isOpen: isAlbertOpen,
+				onClose: () => setIsAlbertOpen(false)
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TourGuide, {
+				isActive: isTourActive,
+				onClose: handleCloseTour
+			})
+		]
+	});
+}
+function Header({ onOpenAlbert, isNotificationsOpen, setIsNotificationsOpen, isProfileOpen, setIsProfileOpen, alertsList, onClearAlert, onStartTour }) {
+	const [isDarkMode, setIsDarkMode] = (0, import_react.useState)(false);
+	const toggleDarkMode = () => {
+		setIsDarkMode(!isDarkMode);
+		if (!isDarkMode) document.documentElement.classList.add("dark");
+		else document.documentElement.classList.remove("dark");
+	};
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("header", {
+		className: "sticky top-0 z-30 border-b border-border/70 bg-background/80 backdrop-blur-xl",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
+				to: "/",
+				className: "flex items-center gap-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-[oklch(0.46_0.13_250)] text-primary-foreground shadow-[var(--shadow-soft)]",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bot, { className: "h-5 w-5" })
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "leading-tight",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "font-display text-base font-bold tracking-tight text-foreground",
+						children: "Cérebro do CRM"
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "hidden text-xs text-muted-foreground sm:block",
+						children: "Visão inteligente da sua operação imobiliária"
+					})]
+				})]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-center gap-2 sm:gap-3",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+						id: "albert-search-button",
+						onClick: onOpenAlbert,
+						className: "flex items-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-sm text-muted-foreground shadow-[var(--shadow-soft)] hover:border-primary/40 transition-colors",
+						children: [
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Search, { className: "h-4 w-4 text-primary" }),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: "text-sm font-medium",
+								children: "Pergunte ao Albert…"
+							}),
+							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("kbd", {
+								className: "ml-2 rounded-md bg-secondary px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground",
+								children: "⌘K"
+							})
+						]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "relative",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							id: "notifications-bell-button",
+							onClick: () => {
+								setIsNotificationsOpen(!isNotificationsOpen);
+								setIsProfileOpen(false);
+							},
+							"aria-label": "Notificações",
+							className: cn("relative flex h-10 w-10 items-center justify-center rounded-xl border bg-card text-muted-foreground transition-all hover:text-foreground", isNotificationsOpen ? "border-primary/60 ring-2 ring-primary/10 text-foreground" : "border-border"),
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bell, { className: "h-5 w-5" }), alertsList.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "absolute right-2.5 top-2.5 h-2 w-2 rounded-full bg-critical animate-pulse" })]
+						}), isNotificationsOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "absolute right-0 mt-2 w-72 rounded-2xl border border-border bg-card p-3 shadow-[var(--shadow-float)] z-30 animate-in fade-in slide-in-from-top-2 duration-150",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+								className: "flex items-center justify-between border-b border-border/80 pb-2 mb-2",
+								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
+									className: "text-xs font-bold uppercase text-foreground",
+									children: "Notificações"
+								}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+									className: "text-[10px] bg-secondary text-muted-foreground px-1.5 py-0.5 rounded-full font-semibold",
+									children: [alertsList.length, " novas"]
+								})]
+							}), alertsList.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-xs text-muted-foreground text-center py-4",
+								children: "Nenhuma notificação"
+							}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								className: "space-y-2",
+								children: alertsList.map((alert) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "flex gap-2 items-start p-2 rounded-xl bg-secondary/50 hover:bg-secondary transition-colors text-xs text-foreground group",
+									children: [
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: cn("p-1 rounded-lg shrink-0 mt-0.5", alert.bg, alert.tone),
+											children: alert.type === "critical" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Clock, { className: "h-3.5 w-3.5" }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TriangleAlert, { className: "h-3.5 w-3.5" })
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+											className: "flex-1 leading-snug",
+											children: alert.text
+										}),
+										/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+											onClick: (e) => onClearAlert(alert.id, e),
+											className: "text-muted-foreground hover:text-critical opacity-0 group-hover:opacity-100 transition-opacity p-0.5 rounded",
+											children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-3 w-3" })
+										})
+									]
+								}, alert.id))
+							})]
+						})]
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "relative",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+							id: "user-profile-button",
+							onClick: () => {
+								setIsProfileOpen(!isProfileOpen);
+								setIsNotificationsOpen(false);
+							},
+							className: cn("flex items-center gap-2 rounded-xl border bg-card py-1.5 pl-1.5 pr-2.5 transition-all hover:border-primary/40", isProfileOpen ? "border-primary/60 ring-2 ring-primary/10" : "border-border"),
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+									className: "flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-sm font-semibold text-primary-foreground",
+									children: "J"
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "hidden leading-tight sm:block text-left",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-sm font-semibold text-foreground",
+										children: "Johan"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-[11px] text-muted-foreground",
+										children: "Gestor"
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChevronDown, { className: "h-4 w-4 text-muted-foreground" })
+							]
+						}), isProfileOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "absolute right-0 mt-2 w-56 rounded-2xl border border-border bg-card p-1.5 shadow-[var(--shadow-float)] z-30 animate-in fade-in slide-in-from-top-2 duration-150",
+							children: [
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+									className: "px-3 py-2 border-b border-border/80 mb-1",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-xs font-semibold text-foreground",
+										children: "Johan Silva"
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+										className: "text-[10px] text-muted-foreground",
+										children: "johan@crmcerebro.com"
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									onClick: () => {
+										setIsProfileOpen(false);
+										onStartTour();
+									},
+									className: "flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs text-primary font-bold hover:bg-primary/5 transition-colors",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(CircleQuestionMark, { className: "h-4 w-4" }), "Iniciar Tour Guiado"]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									className: "flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(User, { className: "h-4 w-4" }), "Meu Perfil"]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									className: "flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Settings, { className: "h-4 w-4" }), "Configurações"]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									onClick: toggleDarkMode,
+									className: "flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs text-muted-foreground hover:bg-secondary hover:text-foreground transition-colors",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+										className: "flex items-center gap-2",
+										children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "h-4 w-4 rounded-full border-2 border-current" }), "Modo Escuro"]
+									}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+										className: "text-[10px] bg-secondary px-1.5 py-0.5 rounded font-mono",
+										children: isDarkMode ? "ON" : "OFF"
+									})]
+								}),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "border-t border-border/80 my-1" }),
+								/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+									className: "flex w-full items-center gap-2 rounded-xl px-3 py-2 text-left text-xs text-critical hover:bg-critical-soft transition-colors",
+									children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LogOut, { className: "h-4 w-4" }), "Sair do Painel"]
+								})
+							]
+						})]
+					})
+				]
+			})]
+		})
+	});
+}
+function FilterBar({ dateRange, setDateRange, unit, setUnit, team, setTeam }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		id: "filter-bar-container",
+		className: "flex flex-wrap items-center gap-3 py-6",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FilterDropdown, {
+				label: "Período",
+				icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Calendar, { className: "h-4 w-4" }),
+				options: [
+					"01 – 31 Mai, 2025",
+					"Últimos 7 dias",
+					"Últimos 30 dias",
+					"Ano Atual (2025)"
+				],
+				selected: dateRange,
+				onChange: setDateRange
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FilterDropdown, {
+				label: "Unidade",
+				options: [
+					"Todas as unidades",
+					"Unidade Jardins",
+					"Unidade Pinheiros",
+					"Unidade Alphaville"
+				],
+				selected: unit,
+				onChange: setUnit
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FilterDropdown, {
+				label: "Equipe",
+				options: [
+					"Todas as equipes",
+					"Equipe Alpha",
+					"Equipe Beta",
+					"Equipe Premium"
+				],
+				selected: team,
+				onChange: setTeam
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+				className: "ml-auto inline-flex items-center gap-1.5 rounded-xl border border-border bg-card px-3 py-2 text-sm font-medium text-foreground transition-all hover:border-primary/40 hover:bg-secondary/40 shadow-[var(--shadow-soft)]",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SlidersHorizontal, { className: "h-4 w-4 text-primary" }), "Filtros Avançados"]
+			})
+		]
+	});
+}
+function AlbertHero() {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(motion.div, {
+		id: "albert-hero-container",
+		initial: {
+			opacity: 0,
+			y: 10
+		},
+		animate: {
+			opacity: 1,
+			y: 0
+		},
+		transition: {
+			duration: .4,
+			ease: [
+				.22,
+				1,
+				.36,
+				1
+			]
+		},
+		className: "relative overflow-hidden rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)] sm:p-6",
+		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			className: "flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-center gap-4",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					className: "relative shrink-0",
+					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+						className: "flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-[oklch(0.46_0.13_250)] text-primary-foreground shadow-[var(--shadow-island)]",
+						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Bot, { className: "h-7 w-7" })
+					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full border-2 border-card bg-healthy" })]
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "font-display text-lg font-bold text-foreground",
+					children: "Bom dia, Johan! 👋"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+					className: "text-sm text-muted-foreground",
+					children: [
+						"Sua operação está",
+						" ",
+						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+							className: "font-semibold text-healthy",
+							children: [overview.health, "% saudável"]
+						}),
+						" hoje."
+					]
+				})] })]
+			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
+				to: "/diagnostico",
+				className: "inline-flex items-center justify-center gap-1.5 rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5",
+				children: ["Ver diagnóstico completo", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "h-4 w-4" })]
+			})]
+		})
+	});
+}
+function ResumoGeral() {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+				className: "font-display text-sm font-semibold text-foreground",
+				children: "Resumo geral"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "mt-4 flex flex-col items-center",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(HealthRing, { value: overview.health })
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "mt-5 space-y-2.5",
+				children: [
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LegendRow, {
+						color: "bg-healthy",
+						label: "áreas saudáveis",
+						value: overview.healthy
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LegendRow, {
+						color: "bg-warning",
+						label: "áreas em atenção",
+						value: overview.attention
+					}),
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LegendRow, {
+						color: "bg-critical",
+						label: "áreas críticas",
+						value: overview.critical
+					})
+				]
+			})
+		]
+	});
+}
+function LegendRow({ color, label, value }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "flex items-center justify-between text-sm",
+		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+			className: "flex items-center gap-2 text-muted-foreground",
+			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: `h-2.5 w-2.5 rounded-full ${color}` }), label]
+		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			className: "font-semibold text-foreground",
+			children: value
+		})]
+	});
+}
+function Alertas({ alerts, onClear }) {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		className: "rounded-2xl border border-border bg-card p-5 shadow-[var(--shadow-soft)]",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex items-center justify-between",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+					className: "font-display text-sm font-semibold text-foreground",
+					children: "Alertas Ativos"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "rounded-full bg-secondary px-2 py-0.5 text-xs font-medium text-muted-foreground",
+					children: alerts.length
+				})]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "mt-4 space-y-3",
+				children: alerts.length === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-xs text-muted-foreground text-center py-2",
+					children: "Todos os alertas foram resolvidos!"
+				}) : alerts.map((a) => {
+					const Icon = a.type === "critical" ? Clock : TriangleAlert;
+					return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex items-start justify-between gap-3 group",
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							className: "flex items-start gap-3",
+							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+								className: `flex h-8 w-8 shrink-0 items-center justify-center rounded-lg ${a.bg} ${a.tone}`,
+								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { className: "h-4 w-4" })
+							}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+								className: "text-sm leading-snug text-foreground",
+								children: a.text
+							})]
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+							onClick: (e) => onClear(a.id, e),
+							className: "text-muted-foreground hover:text-critical opacity-0 group-hover:opacity-100 transition-opacity p-1 rounded hover:bg-secondary",
+							title: "Marcar como lido",
+							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Trash2, { className: "h-3.5 w-3.5" })
+						})]
+					}, a.id);
+				})
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Link, {
+				to: "/diagnostico",
+				className: "mt-4 inline-flex items-center gap-1 text-sm font-semibold text-primary transition-colors hover:opacity-80",
+				children: ["Ver diagnóstico detalhado", /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ArrowRight, { className: "h-4 w-4" })]
+			})
+		]
+	});
+}
+//#endregion
+export { Dashboard as component };

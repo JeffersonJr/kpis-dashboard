@@ -1,0 +1,395 @@
+import { M as ChartLine, P as Building2, S as FilePenLine, _ as Route, a as Users, b as Megaphone, n as Wallet, p as Share2, u as Star } from "../_libs/lucide-react.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/islands-CUzS4T4W.js
+var islands = [
+	{
+		id: "captacao",
+		name: "Captação de Imóveis",
+		icon: Building2,
+		value: "1.432",
+		unit: "imóveis ativos",
+		trend: 24,
+		health: 89,
+		status: "saudavel",
+		insight: "Captação acima da meta mensal, com forte entrada de imóveis exclusivos.",
+		spark: [
+			980,
+			1040,
+			1110,
+			1180,
+			1250,
+			1340,
+			1432
+		],
+		metrics: [
+			{
+				label: "Novos no mês",
+				value: "186",
+				trend: 24
+			},
+			{
+				label: "Exclusivos",
+				value: "742"
+			},
+			{
+				label: "Tempo médio de captação",
+				value: "9 dias",
+				trend: -8
+			}
+		],
+		warnings: [
+			"12 imóveis sem fotos profissionais na carteira",
+			"3 captações pendentes de validação de certidões judiciais",
+			"Taxa de captação na Região Norte caiu 5%"
+		]
+	},
+	{
+		id: "redes",
+		name: "Redes Sociais",
+		icon: Share2,
+		value: "24.521",
+		unit: "seguidores totais",
+		trend: -8,
+		health: 76,
+		status: "atencao",
+		insight: "Engajamento estável, mas o ritmo de novos seguidores desacelerou.",
+		spark: [
+			21800,
+			22400,
+			22900,
+			23300,
+			23800,
+			24100,
+			24521
+		],
+		metrics: [
+			{
+				label: "Engajamento médio",
+				value: "4,1%",
+				trend: -3
+			},
+			{
+				label: "Novos seguidores",
+				value: "1.821",
+				trend: -8
+			},
+			{
+				label: "Alcance (30d)",
+				value: "318 mil",
+				trend: 12
+			}
+		],
+		warnings: [
+			"Queda de 12% no alcance orgânico no Instagram",
+			"Demora média de 24h para responder comentários no Facebook",
+			"Ritmo de novos seguidores desacelerou em relação ao mês passado"
+		]
+	},
+	{
+		id: "anuncios",
+		name: "Anúncios",
+		icon: Megaphone,
+		value: "312",
+		unit: "anúncios ativos",
+		trend: 16,
+		health: 82,
+		status: "saudavel",
+		insight: "Boa cobertura nos portais, com destaque para imóveis premium.",
+		spark: [
+			248,
+			262,
+			271,
+			284,
+			295,
+			304,
+			312
+		],
+		metrics: [
+			{
+				label: "Portais ativos",
+				value: "5"
+			},
+			{
+				label: "Visualizações (30d)",
+				value: "92 mil",
+				trend: 16
+			},
+			{
+				label: "Custo por lead",
+				value: "R$ 38",
+				trend: -6
+			}
+		],
+		warnings: ["Anúncios duplicados detectados no portal Zap Imóveis", "CPL (Custo por Lead) na campanha Higienópolis subiu 18%"]
+	},
+	{
+		id: "pessoas",
+		name: "Pessoas e Equipe",
+		icon: Users,
+		value: "23",
+		unit: "corretores ativos",
+		trend: 5,
+		health: 85,
+		status: "saudavel",
+		insight: "Equipe engajada com produtividade equilibrada entre os corretores.",
+		spark: [
+			19,
+			20,
+			20,
+			21,
+			22,
+			22,
+			23
+		],
+		metrics: [
+			{
+				label: "Produtividade média",
+				value: "4,2 deals",
+				trend: 5
+			},
+			{
+				label: "Onboarding ativo",
+				value: "2"
+			},
+			{
+				label: "Satisfação interna",
+				value: "8,9",
+				trend: 4
+			}
+		],
+		warnings: ["2 corretores recém-contratados sem mentor alocado", "Taxa de turnover anual está em 15% (limite recomendado: 12%)"]
+	},
+	{
+		id: "jornada",
+		name: "Jornada do Cliente",
+		icon: Route,
+		value: "287",
+		unit: "leads em atendimento",
+		trend: 18,
+		health: 74,
+		status: "atencao",
+		insight: "Volume crescente de leads, atenção ao tempo de primeira resposta.",
+		spark: [
+			210,
+			228,
+			244,
+			256,
+			268,
+			279,
+			287
+		],
+		metrics: [
+			{
+				label: "Tempo 1ª resposta",
+				value: "6h",
+				trend: -3
+			},
+			{
+				label: "Taxa de conversão",
+				value: "32,8%",
+				trend: 14
+			},
+			{
+				label: "Em negociação",
+				value: "61",
+				trend: 9
+			}
+		],
+		warnings: [
+			"8 leads sem primeiro atendimento nas últimas 6h",
+			"Conversão de 'Visita Realizada' para 'Proposta' caiu 4.2%",
+			"Tempo médio de primeira resposta fora do horário comercial está em 11h"
+		]
+	},
+	{
+		id: "financeiro",
+		name: "Financeiro",
+		icon: Wallet,
+		value: "R$ 4,8M",
+		unit: "receita projetada",
+		trend: 23,
+		health: 92,
+		status: "saudavel",
+		insight: "Receita projetada acima do trimestre anterior, ticket médio em alta.",
+		spark: [
+			3.6,
+			3.9,
+			4.1,
+			4.3,
+			4.5,
+			4.6,
+			4.8
+		],
+		metrics: [
+			{
+				label: "Ticket médio",
+				value: "R$ 1,48M",
+				trend: 9
+			},
+			{
+				label: "Comissões previstas",
+				value: "R$ 288k",
+				trend: 23
+			},
+			{
+				label: "Inadimplência",
+				value: "1,2%",
+				trend: -2
+			}
+		],
+		warnings: ["2 faturas de comissão em atraso há mais de 15 dias"]
+	},
+	{
+		id: "mercado",
+		name: "Inteligência de Mercado",
+		icon: ChartLine,
+		value: "+12%",
+		unit: "variação m² (30d)",
+		trend: 6,
+		health: 78,
+		status: "atencao",
+		insight: "Valorização consistente na região, oportunidade para reavaliar carteira.",
+		spark: [
+			3,
+			4,
+			6,
+			7,
+			9,
+			10,
+			12
+		],
+		metrics: [
+			{
+				label: "Preço médio m²",
+				value: "R$ 9.240",
+				trend: 12
+			},
+			{
+				label: "Liquidez média",
+				value: "47 dias",
+				trend: -5
+			},
+			{
+				label: "Demanda relativa",
+				value: "Alta",
+				trend: 6
+			}
+		],
+		warnings: ["Tempo de liquidez média (47 dias) aumentou em relação ao mês anterior (42 dias)", "Carência de dados atualizados de lançamentos concorrentes na Zona Oeste"]
+	},
+	{
+		id: "qualidade",
+		name: "Qualidade",
+		icon: Star,
+		value: "8,7",
+		unit: "NPS médio",
+		trend: 5,
+		health: 81,
+		status: "saudavel",
+		insight: "Clientes satisfeitos com o atendimento, avaliações positivas crescendo.",
+		spark: [
+			8.1,
+			8.2,
+			8.3,
+			8.4,
+			8.5,
+			8.6,
+			8.7
+		],
+		metrics: [
+			{
+				label: "Avaliações (30d)",
+				value: "164",
+				trend: 5
+			},
+			{
+				label: "Promotores",
+				value: "78%",
+				trend: 4
+			},
+			{
+				label: "Reclamações",
+				value: "6",
+				trend: -12
+			}
+		],
+		warnings: ["3 avaliações negativas no pós-venda sem plano de ação registrado", "Índice de detratores subiu de 4% para 6%"]
+	},
+	{
+		id: "contratos",
+		name: "Contratos e Propostas",
+		icon: FilePenLine,
+		value: "19",
+		unit: "propostas em andamento",
+		trend: 11,
+		health: 88,
+		status: "saudavel",
+		insight: "Pipeline saudável, com boa taxa de fechamento nas propostas recentes.",
+		spark: [
+			12,
+			13,
+			15,
+			16,
+			17,
+			18,
+			19
+		],
+		metrics: [
+			{
+				label: "Em assinatura",
+				value: "7"
+			},
+			{
+				label: "Fechados no mês",
+				value: "11",
+				trend: 11
+			},
+			{
+				label: "Taxa de fechamento",
+				value: "58%",
+				trend: 6
+			}
+		],
+		warnings: ["Tempo médio para análise jurídica de propostas subiu para 48h (meta: 24h)", "1 proposta de alto valor expirando nas próximas 24h sem retorno do cliente"]
+	}
+];
+var statusLabel = {
+	saudavel: "Saudável",
+	atencao: "Atenção",
+	critico: "Crítico"
+};
+var overview = {
+	health: 87,
+	healthy: 7,
+	attention: 2,
+	critical: 0
+};
+function getFilteredIslands(dateRange, unit, team) {
+	const seed = (dateRange.length + unit.length + team.length) % 10;
+	if (seed === 0) return islands;
+	return islands.map((island) => {
+		const valFloat = parseFloat(island.value.replace(/[^0-9,-]/g, "").replace(",", "."));
+		let newValue = island.value;
+		if (!isNaN(valFloat)) {
+			const variation = 1 + (seed - 5) * .03;
+			const formatted = (valFloat * variation).toFixed(island.id === "qualidade" ? 1 : 0);
+			if (island.id === "financeiro") newValue = `R$ ${(valFloat * variation).toFixed(1)}M`;
+			else if (island.id === "mercado") newValue = `+${Math.max(1, Math.round(valFloat * variation))}%`;
+			else newValue = Number(formatted).toLocaleString("pt-BR");
+		}
+		const newHealth = Math.min(100, Math.max(50, island.health + (seed - 5)));
+		let newStatus = "saudavel";
+		if (newHealth < 75) newStatus = "critico";
+		else if (newHealth < 85) newStatus = "atencao";
+		const newTrend = island.trend + (seed - 5);
+		return {
+			...island,
+			value: newValue,
+			health: newHealth,
+			status: newStatus,
+			trend: newTrend,
+			spark: island.spark.map((v) => Math.round(v * (1 + (seed - 5) * .015)))
+		};
+	});
+}
+//#endregion
+export { statusLabel as i, islands as n, overview as r, getFilteredIslands as t };
